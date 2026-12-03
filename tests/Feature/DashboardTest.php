@@ -25,6 +25,7 @@ test('authenticated users can visit the dashboard with posts linked to their aut
         ->assertOk()
         ->assertSee($post->content)
         ->assertSee($user->name)
+        ->assertSee('fa-regular fa-bookmark', false)
         ->assertSee('O que você está oferecendo?')
         ->assertSee('Categoria')
         ->assertSee('Onde está o item?')
@@ -156,6 +157,7 @@ test('users can save posts and view their saved post history', function () {
         ->get(route('dashboard'))
         ->assertOk()
         ->assertSee('recovery-favorite is-saved')
+        ->assertSee('fa-solid fa-bookmark', false)
         ->assertSee(route('posts.salvar', $post), false);
 
     $this->actingAs($user)

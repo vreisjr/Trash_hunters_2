@@ -204,7 +204,7 @@
                             aria-pressed="{{ $isSaved ? 'true' : 'false' }}"
                             data-save-url="{{ route('posts.salvar', $post) }}"
                         >
-                            <span aria-hidden="true">{{ $isSaved ? '♥' : '♡' }}</span>
+                            <i class="fa-{{ $isSaved ? 'solid' : 'regular' }} fa-bookmark" aria-hidden="true"></i>
                         </button>
                     </div>
 
@@ -370,12 +370,13 @@
                         }
 
                         const data = await response.json();
-                        const icon = button.querySelector('span');
+                        const icon = button.querySelector('i');
 
                         button.classList.toggle('is-saved', data.salvo);
                         button.setAttribute('aria-pressed', data.salvo ? 'true' : 'false');
                         button.setAttribute('aria-label', data.salvo ? 'Remover item dos salvos' : 'Salvar item');
-                        icon.textContent = data.salvo ? '♥' : '♡';
+                        icon.classList.toggle('fa-solid', data.salvo);
+                        icon.classList.toggle('fa-regular', !data.salvo);
                     } catch (error) {
                         alert('Não foi possível salvar a publicação.');
                     } finally {
