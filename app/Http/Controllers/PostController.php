@@ -7,6 +7,9 @@ use App\Models\Coleta;
 use App\Models\Post;
 use App\Models\User;
 use App\Notifications\SystemNotification;
+use Carbon\Carbon;
+use Carbon\WeekDay;
+use Illuminate\Database\Eloquent\Relations\Pivot;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -290,7 +293,7 @@ class PostController extends Controller
         ]);
     }
 
-    public function toggleSave(Request $request, Post $post): JsonResponse
+    public function toggleSave(Request $request, Post $post): JsonResponse|RedirectResponse
     {
         $salvo = $post->salvos()
             ->where('user_id', $request->user()->id)
@@ -306,21 +309,61 @@ class PostController extends Controller
             $salvoAgora = true;
         }
 
-        return response()->json([
-            'salvo' => $salvoAgora,
-        ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'salvo' => $salvoAgora,
+            ]);
+        }
+
+        return back()->with(
+            'status',
+            $salvoAgora ? 'Publicação salva com sucesso.' : 'Publicação removida dos salvos.'
+        );
     }
 
     public function saved(Request $request): View
     {
+        $tab = $request->query('tab', 'feed');
+        abort_unless(\in_array($tab, ['feed', 'marketplace'], true), 404);
+
         $posts = $request->user()
             ->savedPosts()
+            ->where('posts.post_type', $tab)
             ->with(['user', 'categorias', 'attachments'])
             ->orderByPivot('created_at', 'desc')
-            ->paginate(10);
+            ->paginate(10)
+            ->withQueryString();
+
+        $weekStartsAt = now()->startOfWeek(WeekDay::Monday->value);
+        $monthStartsAt = now()->startOfMonth();
+        $postGroups = $posts->getCollection()->groupBy(
+            static function (Post $post) use ($weekStartsAt, $monthStartsAt): string {
+                /** @var Pivot $pivot */
+                $pivot = $post->getRelation('pivot');
+                $savedAt = $pivot->getAttribute('created_at');
+
+                if ($savedAt === null) {
+                    return 'older';
+                }
+
+                $savedAt = Carbon::parse($savedAt);
+
+                if ($savedAt->greaterThanOrEqualTo($weekStartsAt)) {
+                    return 'this_week';
+                }
+
+                if ($savedAt->greaterThanOrEqualTo($monthStartsAt)) {
+                    return 'this_month';
+                }
+
+                return 'older';
+            }
+        );
 
         return view('pages.posts.saved', [
             'posts' => $posts,
+            'postGroups' => $postGroups,
+            'tab' => $tab,
         ]);
     }
 

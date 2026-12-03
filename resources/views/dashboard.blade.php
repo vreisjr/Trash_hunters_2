@@ -31,7 +31,7 @@
         <section class="recovery-publish-panel" id="publish-panel" hidden>
             <div class="recovery-publish-panel-heading">
                 <div class="recovery-publish-heading-content">
-                    <span class="recovery-publish-heading-icon" aria-hidden="true">↗</span>
+                    <span class="recovery-publish-heading-icon" aria-hidden="true">+</span>
                     <div>
                         <span class="recovery-eyebrow">{{ __('Nova publicação') }}</span>
                         <h2>{{ __('Dê uma nova história para um resíduo') }}</h2>
@@ -174,6 +174,7 @@
                 @endphp
 
                 <article
+                    id="post-{{ $post->id }}"
                     class="recovery-card"
                     data-post-categories="{{ $post->categorias->pluck('id')->implode(',') }}"
                     data-post-type="{{ $post->price_type }}"
@@ -181,7 +182,7 @@
                     data-post-search="{{ \Illuminate\Support\Str::lower($post->content) }}"
                 >
                     <div class="recovery-card-media">
-                        <a class="recovery-card-media-link" href="{{ route('posts.index') }}#post-{{ $post->id }}">
+                        <a class="recovery-card-media-link" href="{{ route('dashboard') }}#post-{{ $post->id }}">
                             @if ($image)
                                 <img src="{{ asset('storage/'.$image->file_path) }}" alt="{{ $title }}">
                             @else

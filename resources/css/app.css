@@ -135,7 +135,7 @@ select:focus[data-flux-control] {
         gap: .6rem;
         flex-shrink: 0;
         border-radius: 999px;
-        background: #059669;
+        background: linear-gradient(90deg, #0f766e, #059669);
         color: #fff;
         padding: .72rem 1.25rem;
         box-shadow: 0 8px 18px rgba(5, 150, 105, .2);
@@ -151,30 +151,18 @@ select:focus[data-flux-control] {
     }
 
     .recovery-publish-button:hover {
-        background: #047857;
+        background: linear-gradient(90deg, #115e59, #047857);
     }
 
     .recovery-publish-panel {
         position: relative;
-        overflow: hidden;
         margin-bottom: 1.5rem;
-        border: 1px solid #c6e5d4;
+        border: 1px solid rgba(15, 23, 42, .04);
         border-radius: 1.25rem;
-        background: linear-gradient(135deg, #f0fdf7 0%, #ffffff 45%, #f8fbf5 100%);
-        padding: clamp(1.1rem, 3vw, 1.8rem);
-        box-shadow: 0 12px 30px rgba(41, 67, 55, .1);
-    }
-
-    .recovery-publish-panel::before {
-        position: absolute;
-        top: -4rem;
-        right: -2rem;
-        width: 11rem;
-        height: 11rem;
-        border-radius: 50%;
-        background: rgba(167, 243, 208, .25);
-        content: '';
-        pointer-events: none;
+        background: #ffffff;
+        padding: 25px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, .08);
+        @apply dark:bg-zinc-900 dark:border-zinc-800;
     }
 
     .recovery-publish-panel[hidden] {
@@ -182,13 +170,11 @@ select:focus[data-flux-control] {
     }
 
     .recovery-publish-panel-heading {
-        position: relative;
-        z-index: 1;
         display: flex;
         align-items: flex-start;
         justify-content: space-between;
         gap: 1rem;
-        margin-bottom: 1.35rem;
+        margin-bottom: 1.25rem;
     }
 
     .recovery-publish-heading-content {
@@ -199,22 +185,23 @@ select:focus[data-flux-control] {
 
     .recovery-publish-heading-icon {
         display: grid;
-        width: 2.6rem;
-        height: 2.6rem;
+        width: 2.8rem;
+        height: 2.8rem;
         flex-shrink: 0;
         place-items: center;
-        border-radius: .8rem;
+        border-radius: 50%;
         background: #d1fae5;
         color: #047857;
-        font-size: 1.35rem;
+        font-size: 1.5rem;
         font-weight: 800;
     }
 
     .recovery-publish-panel-heading h2 {
-        margin: .3rem 0 .2rem;
-        color: #243b53;
-        font-size: clamp(1.05rem, 2vw, 1.35rem);
+        margin: .25rem 0 .2rem;
+        color: #1e293b;
+        font-size: clamp(1rem, 1.3vw, 1.15rem);
         font-weight: 700;
+        @apply dark:text-zinc-100;
     }
 
     .recovery-publish-panel-heading p {
@@ -233,8 +220,6 @@ select:focus[data-flux-control] {
     }
 
     .recovery-publish-form {
-        position: relative;
-        z-index: 1;
         display: grid;
         gap: 1rem;
     }
@@ -245,10 +230,12 @@ select:focus[data-flux-control] {
         color: #52606d;
         font-size: .75rem;
         font-weight: 700;
+        @apply dark:text-zinc-300;
     }
 
     .recovery-publish-form label > span {
         color: #344e41;
+        @apply dark:text-zinc-100;
     }
 
     .recovery-publish-form em {
@@ -266,15 +253,16 @@ select:focus[data-flux-control] {
     .recovery-publish-form input,
     .recovery-publish-form select {
         width: 100%;
-        border: 1px solid #d4e2dc;
-        border-radius: .65rem;
-        background: rgba(255, 255, 255, .82);
+        border: 1px solid transparent;
+        border-radius: 1rem;
+        background: #f5f5f5;
         color: #243b53;
-        padding: .72rem .8rem;
+        padding: .9rem 1rem;
         font: inherit;
         font-size: .82rem;
         outline: none;
         transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+        @apply dark:bg-zinc-800 dark:text-zinc-100 dark:placeholder:text-zinc-400;
     }
 
     .recovery-publish-form textarea:focus,
@@ -283,9 +271,11 @@ select:focus[data-flux-control] {
         border-color: #10b981;
         background: #fff;
         box-shadow: 0 0 0 3px rgba(16, 185, 129, .12);
+        @apply dark:bg-zinc-800;
     }
 
     .recovery-publish-form textarea {
+        min-height: 8.5rem;
         resize: vertical;
     }
 
@@ -301,7 +291,7 @@ select:focus[data-flux-control] {
         gap: .75rem;
         margin-top: .35rem;
         padding-top: 1rem;
-        border-top: 1px solid rgba(198, 229, 212, .8);
+        border-top: 1px solid #ececec;
     }
 
     .recovery-panel-cancel {

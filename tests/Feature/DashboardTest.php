@@ -3,6 +3,8 @@
 use App\Models\Coleta;
 use App\Models\Post;
 use App\Models\User;
+use Carbon\WeekDay;
+use Illuminate\Support\Facades\DB;
 
 test('guests are redirected to the login page', function () {
     $response = $this->get(route('dashboard'));
@@ -22,7 +24,13 @@ test('authenticated users can visit the dashboard with posts linked to their aut
     $response
         ->assertOk()
         ->assertSee($post->content)
-        ->assertSee($user->name);
+        ->assertSee($user->name)
+        ->assertSee('O que você está oferecendo?')
+        ->assertSee('Categoria')
+        ->assertSee('Onde está o item?')
+        ->assertSee('Imagem do item')
+        ->assertSee('Como será disponibilizado?')
+        ->assertSee('Valor em reais');
 });
 
 test('sidebar groups navigation into sections and removes the create-post shortcut', function () {
@@ -55,6 +63,9 @@ test('feed and marketplace posts stay in their own areas', function () {
         ->get(route('posts.index'))
         ->assertOk()
         ->assertSee($feedPost->content)
+        ->assertSee('Mídia')
+        ->assertSee('Local')
+        ->assertSee('Categoria')
         ->assertDontSee($marketplacePost->content)
         ->assertDontSee('Para doação')
         ->assertDontSee('Pede-se uma contribuição');
@@ -148,20 +159,105 @@ test('users can save posts and view their saved post history', function () {
         ->assertSee(route('posts.salvar', $post), false);
 
     $this->actingAs($user)
-        ->get(route('posts.saved'))
+        ->get(route('posts.saved', ['tab' => 'marketplace']))
         ->assertOk()
         ->assertSee('Post salvo para consultar depois.')
-        ->assertSee('Posts salvos');
+        ->assertSee('Posts salvos')
+        ->assertSee(route('dashboard').'#post-'.$post->id, false);
 
     $this->actingAs($user)
-        ->postJson(route('posts.salvar', $post))
-        ->assertOk()
-        ->assertJson(['salvo' => false]);
+        ->from(route('posts.saved', ['tab' => 'marketplace']))
+        ->post(route('posts.salvar', $post))
+        ->assertRedirect(route('posts.saved', ['tab' => 'marketplace']));
 
     $this->assertDatabaseMissing('post_salvos', [
         'user_id' => $user->id,
         'post_id' => $post->id,
     ]);
+});
+
+test('saved posts are separated by type and grouped by saving date', function () {
+    $this->travelTo(now()->startOfMonth()->addDays(19));
+
+    $user = User::factory()->create();
+    $feedPosts = [
+        'feed_week' => Post::factory()->for($user)->create([
+            'content' => 'Post do Feed salvo esta semana.',
+            'post_type' => 'feed',
+        ]),
+        'feed_month' => Post::factory()->for($user)->create([
+            'content' => 'Post do Feed salvo este mês.',
+            'post_type' => 'feed',
+        ]),
+        'feed_older' => Post::factory()->for($user)->create([
+            'content' => 'Post antigo do Feed salvo.',
+            'post_type' => 'feed',
+        ]),
+    ];
+    $marketplacePost = Post::factory()->for($user)->create([
+        'content' => 'Item salvo no Marketplace.',
+        'post_type' => 'marketplace',
+    ]);
+    $feedPosts['feed_week']->attachments()->create([
+        'file_path' => 'posts/feed-thumb.jpg',
+        'file_type' => 'image',
+        'file_size' => 1024,
+    ]);
+    $marketplacePost->attachments()->create([
+        'file_path' => 'posts/marketplace-preview.mp4',
+        'file_type' => 'video',
+        'file_size' => 2048,
+    ]);
+
+    $savedAtByPost = [
+        $feedPosts['feed_week']->id => now()->startOfWeek(WeekDay::Monday->value),
+        $feedPosts['feed_month']->id => now()->startOfMonth(),
+        $feedPosts['feed_older']->id => now()->subMonth()->startOfMonth(),
+        $marketplacePost->id => now(),
+    ];
+
+    foreach ($savedAtByPost as $postId => $savedAt) {
+        $user->savedPosts()->attach($postId);
+        DB::table('post_salvos')
+            ->where('user_id', $user->id)
+            ->where('post_id', $postId)
+            ->update([
+                'created_at' => $savedAt,
+                'updated_at' => $savedAt,
+            ]);
+    }
+
+    $this->actingAs($user)
+        ->get(route('posts.saved', ['tab' => 'feed']))
+        ->assertOk()
+        ->assertSeeInOrder([
+            'Esta semana',
+            'Post do Feed salvo esta semana.',
+            'Este mês',
+            'Post do Feed salvo este mês.',
+            'Anteriores',
+            'Post antigo do Feed salvo.',
+        ])
+        ->assertSee('Todos os posts')
+        ->assertSee('grid grid-cols-3 gap-3', false)
+        ->assertSee('aspect-square overflow-hidden rounded-lg', false)
+        ->assertSee(asset('storage/posts/feed-thumb.jpg'), false)
+        ->assertDontSee('Item salvo no Marketplace.');
+
+    $this->actingAs($user)
+        ->get(route('posts.saved', ['tab' => 'marketplace']))
+        ->assertOk()
+        ->assertSee('Todos os itens')
+        ->assertSee(asset('storage/posts/marketplace-preview.mp4'), false)
+        ->assertSee('aria-label="Vídeo da publicação"', false)
+        ->assertSee('Item salvo no Marketplace.')
+        ->assertDontSee('Post do Feed salvo esta semana.')
+        ->assertDontSee('Post do Feed salvo este mês.')
+        ->assertDontSee('Post antigo do Feed salvo.');
+
+    $this->actingAs($user)
+        ->get(route('posts.saved', ['tab' => 'other']))
+        ->assertNotFound();
 });
 
 test('privileged users can edit and delete any post while regular users can only edit their own post once', function () {
