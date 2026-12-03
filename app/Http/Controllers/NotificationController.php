@@ -49,7 +49,7 @@ class NotificationController extends Controller
         }
 
         $notifications = $query->paginate(20)->withQueryString();
-        $weekStartsAt = now()->startOfWeek(WeekDay::Monday);
+        $weekStartsAt = now()->startOfWeek(WeekDay::Monday->value);
         $monthStartsAt = now()->startOfMonth();
         $notificationGroups = $notifications->getCollection()->groupBy(
             static function (DatabaseNotification $notification) use ($weekStartsAt, $monthStartsAt): string {

@@ -77,7 +77,7 @@ test('notifications are grouped by week, month, and older periods', function () 
     }
 
     $createdAtByMessage = [
-        'Notificação desta semana.' => now()->startOfWeek(WeekDay::Monday),
+        'Notificação desta semana.' => now()->startOfWeek(WeekDay::Monday->value),
         'Notificação deste mês.' => now()->startOfMonth(),
         'Notificação anterior.' => now()->subMonth()->startOfMonth(),
     ];
