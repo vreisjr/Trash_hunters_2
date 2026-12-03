@@ -47,6 +47,8 @@ class ComentarioController extends Controller
                 'comment',
                 $request->user()->name.' comentou "'.Str::limit($comentario->texto, 120).'" na sua postagem.',
                 route($post->post_type === 'marketplace' ? 'dashboard' : 'posts.index'),
+                $post->post_type,
+                $request->user(),
             )));
 
         return response()->json([
@@ -99,6 +101,8 @@ class ComentarioController extends Controller
                     'comment_like',
                     $request->user()->name.' curtiu seu comentário "'.Str::limit($comentario->texto, 120).'".',
                     route($comentario->post->post_type === 'marketplace' ? 'dashboard' : 'posts.index'),
+                    $comentario->post->post_type,
+                    $request->user(),
                 ));
             }
         }

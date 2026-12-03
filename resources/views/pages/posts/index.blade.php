@@ -28,7 +28,7 @@
                 <span class="new-post-trigger-icon"><i class="fa-solid fa-plus"></i></span>
                 <span>
                     <strong>{{ __('Criar post') }}</strong>
-                    <small>{{ __('Compartilhe uma nova missão com a comunidade') }}</small>
+                    <small>{{ __('Que evento sustentável temos para hoje? Compartilhe suas ações recicláveis!') }}</small>
                 </span>
                 <i class="fa-solid fa-chevron-down new-post-trigger-arrow"></i>
             </button>
@@ -51,7 +51,7 @@
                     <textarea
                         name="content"
                         id="nova-postagem-texto"
-                        placeholder="{{ __('O que você encontrou hoje? Compartilhe sua missão com a comunidade...') }}"
+                        placeholder="{{ __('Que evento sustentável temos para hoje? Compartilhe suas ações recicláveis!') }}"
                         required
                     >{{ old('content') }}</textarea>
 

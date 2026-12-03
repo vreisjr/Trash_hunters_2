@@ -2,6 +2,7 @@
 
 namespace App\Notifications;
 
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Notification;
 
@@ -13,6 +14,8 @@ class SystemNotification extends Notification
         public readonly string $type,
         public readonly string $message,
         public readonly ?string $url = null,
+        public readonly ?string $postType = null,
+        public readonly ?User $actor = null,
     ) {}
 
     /**
@@ -32,6 +35,9 @@ class SystemNotification extends Notification
             'type' => $this->type,
             'message' => $this->message,
             'url' => $this->url,
+            'post_type' => $this->postType,
+            'actor_name' => $this->actor?->name,
+            'actor_avatar_url' => $this->actor?->profilePhotoUrl(),
         ];
     }
 }

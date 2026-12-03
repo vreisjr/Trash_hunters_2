@@ -144,6 +144,8 @@ class PostController extends Controller
                 'new_post',
                 $request->user()->name.' publicou uma nova postagem: "'.Str::limit($post->content, 120).'".',
                 route($validated['post_type'] === 'marketplace' ? 'dashboard' : 'posts.index'),
+                $post->post_type,
+                $request->user(),
             )));
 
         if (! empty($validated['categoria_ids'])) {
@@ -244,6 +246,8 @@ class PostController extends Controller
             'collection',
             $user->name.' demonstrou interesse em coletar seu item "'.Str::limit($post->content, 120).'".',
             route('historico.doacoes'),
+            'marketplace',
+            $user,
         ));
 
         return back()->with('status', 'Item coletado! Ele já aparece no seu histórico de coletas.');
@@ -274,6 +278,8 @@ class PostController extends Controller
                     'post_like',
                     $request->user()->name.' curtiu sua postagem "'.Str::limit($post->content, 120).'".',
                     route($post->post_type === 'marketplace' ? 'dashboard' : 'posts.index'),
+                    $post->post_type,
+                    $request->user(),
                 ));
             }
         }
