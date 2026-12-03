@@ -1420,11 +1420,6 @@ select:focus[data-flux-control] {
     [data-flux-sidebar-collapsed-desktop] .trash-sidebar-footer-nav {
         padding-top: 0.75rem;
     }
-    [data-flux-sidebar-collapsed-desktop] [data-flux-sidebar-collapse] {
-        opacity: 1 !important;
-        position: relative !important;
-        inset: auto !important;
-    }
     [data-flux-sidebar-item] svg,
     [data-flux-sidebar-item] i,
     [data-flux-sidebar-item] [data-flux-icon] {
@@ -1460,7 +1455,6 @@ select:focus[data-flux-control] {
         justify-content: center;
         padding-inline: 0.5rem !important;
     }
-    [data-flux-sidebar-collapsed-desktop] .trash-sidebar-brand,
     [data-flux-sidebar-collapsed-desktop] [data-flux-sidebar-item] > span:not([data-flux-icon]) {
         opacity: 0;
         width: 0;
@@ -1489,62 +1483,59 @@ select:focus[data-flux-control] {
         background: transparent !important;
         display: flex;
         align-items: center;
-        gap: 8px;
-        min-height: 6rem;
-        padding: 1rem 1.15rem !important;
+        min-height: 4rem;
+        padding: 0 !important;
     }
-    .trash-sidebar-brand {
+    .trash-main-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        min-height: 4rem;
+        padding: 0.5rem 1rem !important;
+        border-bottom: 0 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none;
+    }
+    .trash-main-menu-toggle {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        border-radius: 9999px !important;
+        color: #1f2937 !important;
+    }
+    .trash-sidebar-menu-toggle {
+        width: 2.5rem !important;
+        height: 2.5rem !important;
+        border: 0 !important;
+        border-radius: 9999px !important;
+        background: transparent !important;
+        color: #a7f3d0 !important;
+    }
+    .trash-sidebar-menu-toggle:hover {
+        background: rgba(53, 217, 173, 0.18) !important;
+        color: #ffffff !important;
+    }
+    .trash-main-menu-toggle:hover {
+        background: #f3f4f6 !important;
+    }
+    .trash-main-brand {
         display: flex;
         align-items: center;
         gap: .65rem;
         min-width: 0;
-        color: #ffffff !important;
+        color: #0f172a !important;
         font-family: 'Sora', sans-serif;
         font-size: 1.2rem;
         font-weight: 800;
         letter-spacing: -.04em;
     }
-    .trash-sidebar-brand img {
+    .trash-main-brand img {
         width: 2.3rem;
         height: 2.3rem;
         object-fit: contain;
     }
-    .trash-sidebar-brand span span {
-        color: #35d9ad;
-    }
-    [data-flux-sidebar-collapse] {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        margin-left: auto;
-        position: relative;
-        z-index: 1;
-        inset: auto !important;
-        transform: none !important;
-        left: auto !important;
-        right: auto !important;
-        top: auto !important;
-        bottom: auto !important;
-    }
-    [data-flux-sidebar-collapse] button {
-        display: inline-flex !important;
-        align-items: center;
-        justify-content: center;
-        width: 2.25rem;
-        height: 2.25rem;
-        border: 1px solid rgba(255, 255, 255, 0.28) !important;
-        border-radius: 10px !important;
-        background: rgba(255, 255, 255, 0.12) !important;
-        color: #ffffff !important;
-        cursor: pointer !important;
-        transition: all 0.2s ease;
-    }
-    [data-flux-sidebar-collapse] {
-        cursor: pointer !important;
-    }
-    [data-flux-sidebar-collapse] button:hover {
-        background: rgba(255, 255, 255, 0.2) !important;
-        border-color: rgba(255, 255, 255, 0.5) !important;
+    .trash-main-brand > span > span {
+        color: #0f766e;
     }
 
     .new-post {
@@ -2672,6 +2663,19 @@ select:focus[data-flux-control] {
 }
 
 @media (max-width: 1023px) {
+    .trash-sidebar-header {
+        display: none !important;
+    }
+
+    .trash-main-brand {
+        font-size: 1.05rem;
+    }
+
+    .trash-main-brand img {
+        width: 2rem;
+        height: 2rem;
+    }
+
     .auth-layout {
         display: block;
     }

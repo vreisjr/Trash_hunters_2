@@ -6,11 +6,7 @@
     <body class="min-h-screen bg-white dark:bg-zinc-800">
         <flux:sidebar sticky collapsible="true" class="trash-sidebar">
             <flux:sidebar.header class="trash-sidebar-header">
-                <a href="{{ route('dashboard') }}" class="trash-sidebar-brand" wire:navigate>
-                    <img src="{{ asset('images/trash-hunters-logo-alpha.png') }}" alt="" aria-hidden="true">
-                    <span>Trash<span>Hunters</span></span>
-                </a>
-                <flux:sidebar.collapse class="sidebar-collapse-toggle" icon="chevron-left" inset="right" />
+                <flux:sidebar.toggle class="trash-sidebar-menu-toggle hidden lg:flex" icon="bars-2" />
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
@@ -22,11 +18,11 @@
                     <flux:sidebar.item icon="globe-alt" :href="route('posts.index')" :current="request()->routeIs('posts.index')" wire:navigate>
                         {{ __('Explorar') }}
                     </flux:sidebar.item>
+                </flux:sidebar.group>
 
-                    <flux:sidebar.item icon="plus" :href="route('posts.index').'#criar-post'" :current="request()->routeIs('posts.create')" wire:navigate>
-                        {{ __('Criar post') }}
-                    </flux:sidebar.item>
+                <flux:separator variant="subtle" class="my-2" />
 
+                <flux:sidebar.group :heading="__('Você')" class="trash-sidebar-group">
                     <flux:sidebar.item icon="bell" :href="route('notifications.index')" :current="request()->routeIs('notifications.*')" wire:navigate>
                         {{ __('Notificações') }}
                         @if (auth()->user()->unreadNotifications()->count() > 0)
@@ -50,6 +46,14 @@
                         {{ __('Salvos') }}
                     </flux:sidebar.item>
 
+                    <flux:sidebar.item icon="clock" :href="route('historico.coletas')" :current="request()->routeIs('historico.*')" wire:navigate>
+                        {{ __('Histórico') }}
+                    </flux:sidebar.item>
+                </flux:sidebar.group>
+
+                <flux:separator variant="subtle" class="my-2" />
+
+                <flux:sidebar.group :heading="__('Descobrir')" class="trash-sidebar-group">
                     <flux:sidebar.item icon="light-bulb" href="#">
                         {{ __('Curiosidades') }}
                     </flux:sidebar.item>
@@ -59,9 +63,7 @@
                     </flux:sidebar.item>
                 </flux:sidebar.group>
 
-                <flux:sidebar.item icon="clock" :href="route('historico.coletas')" :current="request()->routeIs('historico.*')" wire:navigate>
-                    {{ __('Histórico') }}
-                </flux:sidebar.item>
+                <flux:separator variant="subtle" class="my-2" />
 
                 <flux:sidebar.group :heading="__('Comunidade')" class="trash-sidebar-group">
                     <flux:sidebar.item icon="play" href="{{ route('jogo') }}">
@@ -85,63 +87,69 @@
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
 
-        <!-- Mobile User Menu -->
-        <flux:header class="lg:hidden">
-            <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+        <flux:header class="trash-main-header">
+            <flux:sidebar.toggle class="trash-main-menu-toggle lg:hidden" icon="bars-2" />
+
+            <a href="{{ route('dashboard') }}" class="trash-main-brand" wire:navigate>
+                <img src="{{ asset('images/trash-hunters-logo-alpha.png') }}" alt="" aria-hidden="true">
+                <span>Trash<span>Hunters</span></span>
+            </a>
 
             <flux:spacer />
 
-            <flux:dropdown position="top" align="end">
-                <flux:profile
-                    :initials="auth()->user()->initials()"
-                    icon-trailing="chevron-down"
-                    avatar:src="{{ auth()->user()->profilePhotoUrl() }}"
-                    avatar:class="{{ auth()->user()->isModerator() ? 'profile-avatar-moderator' : 'profile-avatar-user' }}"
-                />
+            <div class="lg:hidden">
+                <flux:dropdown position="top" align="end">
+                    <flux:profile
+                        :initials="auth()->user()->initials()"
+                        icon-trailing="chevron-down"
+                        avatar:src="{{ auth()->user()->profilePhotoUrl() }}"
+                        avatar:class="{{ auth()->user()->isModerator() ? 'profile-avatar-moderator' : 'profile-avatar-user' }}"
+                    />
 
-                <flux:menu>
-                    <flux:menu.radio.group>
-                        <div class="p-0 text-sm font-normal">
-                            <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
-                                <flux:avatar
-                                    :name="auth()->user()->name"
-                                    :initials="auth()->user()->initials()"
-                                    :src="auth()->user()->profilePhotoUrl()"
-                                    :class="auth()->user()->isModerator() ? 'profile-avatar-moderator' : 'profile-avatar-user'"
-                                />
+                    <flux:menu>
+                        <flux:menu.radio.group>
+                            <div class="p-0 text-sm font-normal">
+                                <div class="flex items-center gap-2 px-1 py-1.5 text-start text-sm">
+                                    <flux:avatar
+                                        :name="auth()->user()->name"
+                                        :initials="auth()->user()->initials()"
+                                        :src="auth()->user()->profilePhotoUrl()"
+                                        :class="auth()->user()->isModerator() ? 'profile-avatar-moderator' : 'profile-avatar-user'"
+                                    />
 
-                                <div class="grid flex-1 text-start text-sm leading-tight">
-                                    <flux:heading class="truncate">{{ auth()->user()->name }}</flux:heading>
-                                    <flux:text class="truncate">{{ auth()->user()->email }}</flux:text>
+                                    <div class="grid flex-1 text-start text-sm leading-tight">
+                                        <flux:heading class="truncate">{{ auth()->user()->name }}</flux:heading>
+                                        <flux:text class="truncate">{{ auth()->user()->email }}</flux:text>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                    </flux:menu.radio.group>
+                        </flux:menu.radio.group>
 
-                    <flux:menu.separator />
+                        <flux:menu.separator />
 
-                    <flux:menu.radio.group>
-                        <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
-                            {{ __('Settings') }}
-                        </flux:menu.item>
-                    </flux:menu.radio.group>
+                        <flux:menu.radio.group>
+                            <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
+                                {{ __('Settings') }}
+                            </flux:menu.item>
+                        </flux:menu.radio.group>
 
-                    <flux:menu.separator />
+                        <flux:menu.separator />
 
-                    <form method="POST" action="{{ route('logout') }}" class="w-full">
-                        @csrf
-                        <flux:menu.item
-                            as="button"
-                            type="submit"
-                            icon="arrow-right-start-on-rectangle"
-                            class="w-full cursor-pointer"
-                            data-test="logout-button"
-                        >
-                            {{ __('Log out') }}
-                        </flux:menu.item>
-                    </form>
-                </flux:menu>
-            </flux:dropdown>
+                        <form method="POST" action="{{ route('logout') }}" class="w-full">
+                            @csrf
+                            <flux:menu.item
+                                as="button"
+                                type="submit"
+                                icon="arrow-right-start-on-rectangle"
+                                class="w-full cursor-pointer"
+                                data-test="logout-button"
+                            >
+                                {{ __('Log out') }}
+                            </flux:menu.item>
+                        </form>
+                    </flux:menu>
+                </flux:dropdown>
+            </div>
         </flux:header>
 
         {{ $slot }}

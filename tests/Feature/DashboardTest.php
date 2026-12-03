@@ -25,6 +25,19 @@ test('authenticated users can visit the dashboard with posts linked to their aut
         ->assertSee($user->name);
 });
 
+test('sidebar groups navigation into sections and removes the create-post shortcut', function () {
+    $this->actingAs(User::factory()->create())
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSeeInOrder(['Navegação', 'Você', 'Descobrir', 'Comunidade'])
+        ->assertSee('trash-main-header', false)
+        ->assertSee('trash-main-brand', false)
+        ->assertSee('trash-sidebar-menu-toggle', false)
+        ->assertSee('data-flux-sidebar-toggle', false)
+        ->assertDontSee('Criar post')
+        ->assertDontSee(route('posts.index').'#criar-post', false);
+});
+
 test('feed and marketplace posts stay in their own areas', function () {
     $user = User::factory()->create();
     $feedPost = Post::factory()->for($user)->create([
