@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Categoria;
 use App\Models\Coleta;
 use App\Models\Post;
 use App\Models\User;
@@ -43,6 +44,60 @@ test('authenticated users can visit the dashboard with posts linked to their aut
         ->assertSee('Imagem do item')
         ->assertSee('Como será disponibilizado?')
         ->assertSee('Valor em reais');
+});
+
+test('dashboard groups marketplace listings into sales and donations or exchanges', function () {
+    $user = User::factory()->create();
+    $sale = Post::factory()->for($user)->marketplace()->paid()->create([
+        'content' => 'Oferta agrupada na seção de vendas.',
+    ]);
+    $donation = Post::factory()->for($user)->marketplace()->create([
+        'content' => 'Item agrupado na seção de doações e trocas.',
+    ]);
+
+    $this->get(route('dashboard'))
+        ->assertOk()
+        ->assertSeeInOrder([
+            'data-type-section="paid"',
+            $sale->content,
+            'data-type-section="free"',
+            $donation->content,
+        ], false)
+        ->assertSee('Vendas')
+        ->assertSee('Doações e trocas')
+        ->assertDontSee('is-sale', false);
+});
+
+test('marketplace category filters use recycling colors and omit other', function () {
+    $categoryColors = [
+        'Eletrônico' => ['background' => '#f97316', 'text' => '#ffffff'],
+        'Metal' => ['background' => '#facc15', 'text' => '#1f2937'],
+        'Orgânico' => ['background' => '#8b4513', 'text' => '#ffffff'],
+        'Papel' => ['background' => '#2563eb', 'text' => '#ffffff'],
+        'Plástico' => ['background' => '#dc2626', 'text' => '#ffffff'],
+        'Vidro' => ['background' => '#16a34a', 'text' => '#ffffff'],
+    ];
+
+    foreach ($categoryColors as $categoryName => $color) {
+        $category = Categoria::factory()->create(['nome' => $categoryName]);
+        $categoryColors[$categoryName]['id'] = $category->id;
+    }
+
+    $otherCategory = Categoria::factory()->create(['nome' => 'Outros']);
+    $response = $this->get(route('dashboard'));
+
+    $response
+        ->assertOk()
+        ->assertSee('data-category-filter="all"', false)
+        ->assertDontSee('data-category-filter="'.$otherCategory->id.'"', false);
+
+    foreach ($categoryColors as $categoryName => $color) {
+        $response->assertSeeInOrder([
+            'data-category-filter="'.$color['id'].'"',
+            'style="--filter-active-color: '.$color['background'].'; --filter-active-text: '.$color['text'].'"',
+            $categoryName,
+        ], false);
+    }
 });
 
 test('sidebar groups navigation into sections and removes the create-post shortcut', function () {

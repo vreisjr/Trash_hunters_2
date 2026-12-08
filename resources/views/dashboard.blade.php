@@ -145,32 +145,68 @@
 
         @php
             $categoryFilterColors = [
-                'all' => '!border-emerald-600 !bg-emerald-600 !text-white hover:!border-emerald-700 hover:!bg-emerald-700',
-                'eletrônico' => '!border-blue-500 !bg-blue-50 !text-blue-700 hover:!border-blue-600 hover:!bg-blue-100',
-                'metal' => '!border-yellow-500 !bg-yellow-50 !text-yellow-700 hover:!border-yellow-600 hover:!bg-yellow-100',
-                'orgânico' => '!border-green-600 !bg-green-50 !text-green-700 hover:!border-green-700 hover:!bg-green-100',
-                'outros' => '!border-slate-500 !bg-slate-50 !text-slate-700 hover:!border-slate-600 hover:!bg-slate-100',
-                'papel' => '!border-sky-500 !bg-sky-50 !text-sky-700 hover:!border-sky-600 hover:!bg-sky-100',
-                'plástico' => '!border-amber-500 !bg-amber-50 !text-amber-700 hover:!border-amber-600 hover:!bg-amber-100',
-                'vidro' => '!border-teal-500 !bg-teal-50 !text-teal-700 hover:!border-teal-600 hover:!bg-teal-100',
+                'all' => ['background' => '#059669', 'text' => '#ffffff'],
+                'eletrônico' => ['background' => '#f97316', 'text' => '#ffffff'],
+                'metal' => ['background' => '#facc15', 'text' => '#1f2937'],
+                'orgânico' => ['background' => '#8b4513', 'text' => '#ffffff'],
+                'papel' => ['background' => '#2563eb', 'text' => '#ffffff'],
+                'plástico' => ['background' => '#dc2626', 'text' => '#ffffff'],
+                'vidro' => ['background' => '#16a34a', 'text' => '#ffffff'],
             ];
+            $marketplaceCategories = $categorias->reject(
+                fn ($categoria) => \Illuminate\Support\Str::lower($categoria->nome) === 'outros',
+            );
         @endphp
 
         <nav class="recovery-filters" aria-label="{{ __('Filtrar resíduos por categoria') }}">
-            <button class="recovery-filter is-active {{ $categoryFilterColors['all'] }}" type="button" data-category-filter="all">{{ __('Todos') }}</button>
-            @foreach ($categorias as $categoria)
+            <button
+                class="recovery-filter is-active"
+                type="button"
+                data-category-filter="all"
+                style="--filter-active-color: {{ $categoryFilterColors['all']['background'] }}; --filter-active-text: {{ $categoryFilterColors['all']['text'] }}"
+            >
+                {{ __('Todos') }}
+            </button>
+            @foreach ($marketplaceCategories as $categoria)
                 @php
                     $categoryName = \Illuminate\Support\Str::lower($categoria->nome);
-                    $categoryColor = $categoryFilterColors[$categoryName] ?? '!border-emerald-500 !text-emerald-700 hover:!border-emerald-600 hover:!bg-emerald-50';
+                    $categoryColor = $categoryFilterColors[$categoryName] ?? $categoryFilterColors['all'];
                 @endphp
-                <button class="recovery-filter {{ $categoryColor }}" type="button" data-category-filter="{{ $categoria->id }}">
+                <button
+                    class="recovery-filter"
+                    type="button"
+                    data-category-filter="{{ $categoria->id }}"
+                    style="--filter-active-color: {{ $categoryColor['background'] }}; --filter-active-text: {{ $categoryColor['text'] }}"
+                >
                     {{ $categoria->nome }}
                 </button>
             @endforeach
         </nav>
 
-        <section class="recovery-grid" aria-label="{{ __('Itens disponíveis') }}">
-            @forelse ($posts as $post)
+        @php
+            $marketplaceSections = [
+                'paid' => __('Vendas'),
+                'free' => __('Doações e trocas'),
+            ];
+        @endphp
+
+        @if ($posts->isEmpty())
+            <div class="recovery-empty">
+                <h2>{{ __('Ainda não há resíduos publicados') }}</h2>
+                <p>{{ __('Seja a primeira pessoa a publicar um item para reaproveitamento.') }}</p>
+                <a class="recovery-publish-button" href="{{ auth()->check() ? route('posts.create') : route('login') }}">{{ __('Anunciar Venda') }}</a>
+            </div>
+        @else
+            @foreach ($marketplaceSections as $sectionType => $sectionTitle)
+                @php
+                    $sectionPosts = $posts->where('price_type', $sectionType);
+                @endphp
+
+                @if ($sectionPosts->isNotEmpty())
+                    <section class="recovery-marketplace-section" data-type-section="{{ $sectionType }}">
+                        <h2 class="mb-4 text-xl font-bold text-slate-800">{{ $sectionTitle }}</h2>
+                        <div class="recovery-grid" aria-label="{{ $sectionTitle }}">
+                            @foreach ($sectionPosts as $post)
                 @php
                     $image = $post->attachments->firstWhere('file_type', 'image');
                     $category = $post->categorias->first();
@@ -198,10 +234,12 @@
                             @endif
                         </a>
 
-                        <span class="recovery-card-offer !text-sm !font-extrabold {{ $post->price_type === 'paid' ? 'is-sale' : 'is-donation' }}">
-                            <span aria-hidden="true">{{ $post->price_type === 'paid' ? '▰' : '♻' }}</span>
-                            {{ $post->price_type === 'paid' ? __('Venda') : __('Doação') }}
-                        </span>
+                        @if ($post->price_type === 'free')
+                            <span class="recovery-card-offer !text-sm !font-extrabold is-donation">
+                                <span aria-hidden="true">♻</span>
+                                {{ __('Doação') }}
+                            </span>
+                        @endif
 
                         @auth
                             <button
@@ -221,7 +259,7 @@
                             <h2 class="!text-xl !font-extrabold !text-slate-800">{{ $title }}</h2>
                         </div>
 
-                        <p class="recovery-card-author !text-sm !font-semibold !text-slate-700">
+                        <p class="recovery-card-author !text-[15px] !font-semibold !text-slate-700">
                             @if ($post->user->profilePhotoUrl())
                                 <img
                                     class="!size-8 !shrink-0 !rounded-full !object-cover"
@@ -284,10 +322,10 @@
 
                         @auth
                             @if (auth()->user()->isModerator() || $post->user_id === auth()->id())
-                                <div class="mt-3 flex gap-2">
+                                <div class="mt-3 grid grid-cols-2 gap-2">
                                     <a
                                         href="{{ route('posts.edit', $post) }}"
-                                        class="recovery-publish-button !m-0 flex-1 text-center"
+                                        class="recovery-publish-button !m-0 flex w-full items-center justify-center !px-3 !py-2 !text-sm !font-semibold"
                                     >
                                         {{ __('Editar') }}
                                     </a>
@@ -295,7 +333,7 @@
                                         method="POST"
                                         action="{{ route('posts.destroy', $post) }}"
                                         onsubmit="return confirm('Tem certeza que deseja excluir este anúncio?');"
-                                        class="flex-1"
+                                        class="w-full"
                                     >
                                         @csrf
                                         @method('DELETE')
@@ -308,14 +346,12 @@
                         @endauth
                     </div>
                 </article>
-            @empty
-                <div class="recovery-empty">
-                    <h2>{{ __('Ainda não há resíduos publicados') }}</h2>
-                    <p>{{ __('Seja a primeira pessoa a publicar um item para reaproveitamento.') }}</p>
-                    <a class="recovery-publish-button" href="{{ auth()->check() ? route('posts.create') : route('login') }}">{{ __('Anunciar Venda') }}</a>
-                </div>
-            @endforelse
-        </section>
+                            @endforeach
+                        </div>
+                    </section>
+                @endif
+            @endforeach
+        @endif
     </div>
 
     @push('scripts')
@@ -360,11 +396,17 @@
 
                     card.hidden = !matchesCategory || !matchesType || !matchesLocation || !matchesSearch;
                 });
+
+                document.querySelectorAll('[data-type-section]').forEach((section) => {
+                    section.hidden = !section.querySelector('.recovery-card:not([hidden])');
+                });
             };
 
             document.querySelectorAll('[data-category-filter]').forEach((button) => {
                 button.addEventListener('click', () => {
-                    document.querySelectorAll('[data-category-filter]').forEach((item) => item.classList.remove('is-active'));
+                    document.querySelectorAll('[data-category-filter]').forEach((item) => {
+                        item.classList.remove('is-active');
+                    });
                     button.classList.add('is-active');
 
                     selectedCategory = button.dataset.categoryFilter;

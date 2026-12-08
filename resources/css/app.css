@@ -420,27 +420,48 @@ select:focus[data-flux-control] {
     }
 
     .recovery-filter {
+        box-sizing: border-box;
+        display: inline-flex;
+        width: 96px;
+        height: 38px;
+        align-items: center;
+        justify-content: center;
         border: 1px solid #dce5e5;
         border-radius: 999px;
-        background: rgba(255, 255, 255, .7);
+        background: linear-gradient(180deg, #fff, #f5f7f8);
         color: #52606d;
         cursor: pointer;
-        padding: .5rem 1rem;
+        padding: 0 .5rem;
         font-size: .75rem;
         font-weight: 600;
+        transition: box-shadow .2s ease, transform .2s ease;
     }
 
-    .recovery-filter.is-active,
+    .recovery-filter.is-active {
+        border-color: var(--filter-active-color);
+        background-color: var(--filter-active-color);
+        background-image: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(0, 0, 0, .06));
+        color: var(--filter-active-text);
+        box-shadow: 0 3px 10px rgba(15, 23, 42, .2);
+    }
+
     .recovery-filter:hover {
-        border-color: #059669;
-        background: #059669;
-        color: #fff;
+        box-shadow: 0 3px 10px rgba(15, 23, 42, .16);
+        transform: translateY(-1px);
     }
 
     .recovery-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1.25rem;
+    }
+
+    .recovery-marketplace-section + .recovery-marketplace-section {
+        margin-top: 1.75rem;
+    }
+
+    .recovery-marketplace-section[hidden] {
+        display: none;
     }
 
     .recovery-card {
