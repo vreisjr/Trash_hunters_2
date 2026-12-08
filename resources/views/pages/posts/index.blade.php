@@ -270,7 +270,7 @@
 
 @php
     $isPrivileged = auth()->user()->isModerator();
-    $canEditPost = $isPrivileged || ($post->user_id === auth()->id() && $post->edited_at === null);
+    $canManagePost = $isPrivileged || $post->user_id === auth()->id();
 @endphp
 
 <div class="post-menu">
@@ -279,7 +279,7 @@
     </button>
 
     <div class="post-menu-options bg-white dark:bg-zinc-800">
-        @if ($canEditPost)
+        @if ($canManagePost)
             <a href="{{ route('posts.edit', $post) }}" class="flex items-center gap-2 !text-zinc-950 dark:!text-white">
                 <i class="fa-solid fa-pen-to-square !text-zinc-950 dark:!text-white" aria-hidden="true"></i>
                 <span class="!text-zinc-950 dark:!text-white">{{ __('Editar') }}</span>
@@ -296,7 +296,7 @@
             <span class="!text-zinc-950 dark:!text-white">{{ $post->savedByUsers->isNotEmpty() ? __('Remover dos salvos') : __('Salvar') }}</span>
         </button>
 
-        @if ($isPrivileged)
+        @if ($canManagePost)
             <form action="{{ route('posts.destroy', $post) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir esta publicação?');">
                 @csrf
                 @method('DELETE')

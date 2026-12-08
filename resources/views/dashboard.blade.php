@@ -22,12 +22,17 @@
                 <p>{{ __('Encontre materiais e objetos que ainda podem ser reutilizados.') }}</p>
             </div>
 
-            <button class="recovery-publish-button" type="button" id="open-publish-panel" aria-expanded="false" aria-controls="publish-panel">
-                <span aria-hidden="true">+</span>
-                {{ __('Anunciar Venda') }}
-            </button>
+            @auth
+                <button class="recovery-publish-button" type="button" id="open-publish-panel" aria-expanded="false" aria-controls="publish-panel">
+                    <span aria-hidden="true">+</span>
+                    {{ __('Anunciar Venda') }}
+                </button>
+            @else
+                <a class="recovery-publish-button" href="{{ route('login') }}">{{ __('Entrar para anunciar') }}</a>
+            @endauth
         </header>
 
+        @auth
         <section class="recovery-publish-panel" id="publish-panel" hidden>
             <div class="recovery-publish-panel-heading">
                 <div class="recovery-publish-heading-content">
@@ -102,6 +107,7 @@
                 </div>
             </form>
         </section>
+        @endauth
 
         @php
             $locations = $posts
@@ -197,15 +203,17 @@
                             {{ $post->price_type === 'paid' ? __('Venda') : __('Doação') }}
                         </span>
 
-                        <button
-                            class="recovery-favorite {{ $isSaved ? 'is-saved' : '' }}"
-                            type="button"
-                            aria-label="{{ $isSaved ? __('Remover item dos salvos') : __('Salvar item') }}"
-                            aria-pressed="{{ $isSaved ? 'true' : 'false' }}"
-                            data-save-url="{{ route('posts.salvar', $post) }}"
-                        >
-                            <i class="fa-{{ $isSaved ? 'solid' : 'regular' }} fa-bookmark" aria-hidden="true"></i>
-                        </button>
+                        @auth
+                            <button
+                                class="recovery-favorite {{ $isSaved ? 'is-saved' : '' }}"
+                                type="button"
+                                aria-label="{{ $isSaved ? __('Remover item dos salvos') : __('Salvar item') }}"
+                                aria-pressed="{{ $isSaved ? 'true' : 'false' }}"
+                                data-save-url="{{ route('posts.salvar', $post) }}"
+                            >
+                                <i class="fa-{{ $isSaved ? 'solid' : 'regular' }} fa-bookmark" aria-hidden="true"></i>
+                            </button>
+                        @endauth
                     </div>
 
                     <div class="recovery-card-body">
@@ -253,7 +261,7 @@
                         </div>
 
                         {{-- Botão Coletar: itens disponíveis de outros usuários --}}
-                        @if (! $jaColetado && $post->user_id !== auth()->id())
+                        @if (auth()->check() && ! $jaColetado && $post->user_id !== auth()->id())
                             <form
                                 method="POST"
                                 action="{{ route('posts.coletar', $post) }}"
@@ -268,14 +276,43 @@
                                     {{ __('Coletar') }}
                                 </button>
                             </form>
+                        @elseif (! auth()->check() && ! $jaColetado)
+                            <a class="recovery-publish-button" href="{{ route('login') }}" style="display:flex; margin-top:10px;">
+                                {{ __('Entrar para coletar') }}
+                            </a>
                         @endif
+
+                        @auth
+                            @if (auth()->user()->isModerator() || $post->user_id === auth()->id())
+                                <div class="mt-3 flex gap-2">
+                                    <a
+                                        href="{{ route('posts.edit', $post) }}"
+                                        class="recovery-publish-button !m-0 flex-1 text-center"
+                                    >
+                                        {{ __('Editar') }}
+                                    </a>
+                                    <form
+                                        method="POST"
+                                        action="{{ route('posts.destroy', $post) }}"
+                                        onsubmit="return confirm('Tem certeza que deseja excluir este anúncio?');"
+                                        class="flex-1"
+                                    >
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="w-full rounded-full border border-red-600 px-3 py-2 text-sm font-semibold text-red-700">
+                                            {{ __('Excluir') }}
+                                        </button>
+                                    </form>
+                                </div>
+                            @endif
+                        @endauth
                     </div>
                 </article>
             @empty
                 <div class="recovery-empty">
                     <h2>{{ __('Ainda não há resíduos publicados') }}</h2>
                     <p>{{ __('Seja a primeira pessoa a publicar um item para reaproveitamento.') }}</p>
-                    <a class="recovery-publish-button" href="{{ route('posts.create') }}">{{ __('Anunciar Venda') }}</a>
+                    <a class="recovery-publish-button" href="{{ auth()->check() ? route('posts.create') : route('login') }}">{{ __('Anunciar Venda') }}</a>
                 </div>
             @endforelse
         </section>
@@ -285,25 +322,27 @@
         <script>
             const publishPanel = document.getElementById('publish-panel');
             const publishButton = document.getElementById('open-publish-panel');
-            const closePublishPanel = () => {
-                publishPanel.hidden = true;
-                publishButton.setAttribute('aria-expanded', 'false');
-            };
+            if (publishPanel && publishButton) {
+                const closePublishPanel = () => {
+                    publishPanel.hidden = true;
+                    publishButton.setAttribute('aria-expanded', 'false');
+                };
 
-            publishButton.addEventListener('click', () => {
-                publishPanel.hidden = false;
-                publishButton.setAttribute('aria-expanded', 'true');
-                publishPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                publishPanel.querySelector('textarea').focus();
-            });
-            document.getElementById('close-publish-panel').addEventListener('click', closePublishPanel);
-            document.getElementById('cancel-publish-panel').addEventListener('click', closePublishPanel);
+                publishButton.addEventListener('click', () => {
+                    publishPanel.hidden = false;
+                    publishButton.setAttribute('aria-expanded', 'true');
+                    publishPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    publishPanel.querySelector('textarea').focus();
+                });
+                document.getElementById('close-publish-panel').addEventListener('click', closePublishPanel);
+                document.getElementById('cancel-publish-panel').addEventListener('click', closePublishPanel);
 
-            const priceType = document.getElementById('publish-price-type');
-            const priceField = document.getElementById('publish-price-field');
-            priceType.addEventListener('change', () => {
-                priceField.hidden = priceType.value !== 'paid';
-            });
+                const priceType = document.getElementById('publish-price-type');
+                const priceField = document.getElementById('publish-price-field');
+                priceType.addEventListener('change', () => {
+                    priceField.hidden = priceType.value !== 'paid';
+                });
+            }
 
             let selectedCategory = 'all';
             let selectedType = 'all';

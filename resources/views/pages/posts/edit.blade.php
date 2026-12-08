@@ -83,6 +83,32 @@
 
             @endif
 
+            @if ($post->post_type === 'marketplace')
+                <div style="margin:10px 0;">
+                    <label for="price_type" style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;">
+                        {{ __('Como será disponibilizado?') }}
+                    </label>
+                    <select name="price_type" id="price_type" form="form-editar-postagem" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                        <option value="free" @selected(old('price_type', $post->price_type) === 'free')>{{ __('Grátis') }}</option>
+                        <option value="paid" @selected(old('price_type', $post->price_type) === 'paid')>{{ __('Venda') }}</option>
+                    </select>
+
+                    <label for="price" style="display:block; font-size:13px; font-weight:600; margin:12px 0 6px;">
+                        {{ __('Valor em reais') }}
+                    </label>
+                    <input
+                        type="number"
+                        name="price"
+                        id="price"
+                        form="form-editar-postagem"
+                        min="0.01"
+                        step="0.01"
+                        value="{{ old('price', $post->price) }}"
+                        style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;"
+                    >
+                </div>
+            @endif
+
             {{-- CATEGORIAS --}}
             @if ($post->categorias->count())
 
@@ -119,7 +145,7 @@
                 >
 
                     <a
-                        href="{{ route('posts.index') }}"
+                        href="{{ route($post->post_type === 'marketplace' ? 'dashboard' : 'posts.index') }}"
                         style="display:inline-block; padding:10px 18px; border:1px solid #ddd; border-radius:8px; text-decoration:none; color:#555; background:#fff;"
                     >
                         {{ __('Cancelar') }}

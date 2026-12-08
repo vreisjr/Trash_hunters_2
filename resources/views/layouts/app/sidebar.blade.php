@@ -4,6 +4,7 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen bg-white dark:bg-zinc-800">
+        @auth
         <flux:sidebar sticky collapsible="true" class="trash-sidebar">
             <flux:sidebar.header class="trash-sidebar-header">
                 <flux:sidebar.toggle class="trash-sidebar-menu-toggle hidden lg:flex" icon="bars-2" />
@@ -141,6 +142,16 @@
                 </flux:dropdown>
             </div>
         </flux:header>
+        @else
+        <flux:header class="trash-main-header">
+            <a href="{{ route('dashboard') }}" class="trash-main-brand">
+                <img src="{{ asset('images/trash-hunters-logo-alpha.png') }}" alt="" aria-hidden="true">
+                <span>Trash<span>Hunters</span></span>
+            </a>
+            <flux:spacer />
+            <a class="recovery-publish-button" href="{{ route('login') }}">{{ __('Entrar') }}</a>
+        </flux:header>
+        @endauth
 
         {{ $slot }}
 

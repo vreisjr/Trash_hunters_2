@@ -9,9 +9,9 @@ use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+Route::get('dashboard', [PostController::class, 'dashboard'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('dashboard', [PostController::class, 'dashboard'])->name('dashboard');
     Route::get('/notificacoes', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notificacoes/marcar-todas-como-lidas', [NotificationController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
     Route::post('/notificacoes/{notification}/marcar-como-lida', [NotificationController::class, 'markAsRead'])->name('notifications.mark-read');

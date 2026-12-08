@@ -6,9 +6,20 @@ use App\Models\User;
 use Carbon\WeekDay;
 use Illuminate\Support\Facades\DB;
 
-test('guests are redirected to the login page', function () {
-    $response = $this->get(route('dashboard'));
-    $response->assertRedirect(route('login'));
+test('guests can browse marketplace listings but must log in to collect items', function () {
+    $user = User::factory()->create();
+    $post = Post::factory()->for($user)->create([
+        'content' => 'Item público para reaproveitamento.',
+        'post_type' => 'marketplace',
+    ]);
+
+    $this->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee($post->content)
+        ->assertSee('Entrar')
+        ->assertSee('Entrar para coletar')
+        ->assertDontSee('data-save-url=')
+        ->assertDontSee('action="'.route('posts.store').'"', false);
 });
 
 test('authenticated users can visit the dashboard with posts linked to their authors', function () {
@@ -178,6 +189,41 @@ test('users can save posts and view their saved post history', function () {
     ]);
 });
 
+test('liked feed posts are kept in the saved screen and can be removed', function () {
+    $user = User::factory()->create();
+    $author = User::factory()->create();
+    $post = Post::factory()->for($author)->create([
+        'content' => 'Post curtido que deve aparecer nos salvos.',
+        'post_type' => 'feed',
+    ]);
+
+    $this->actingAs($user)
+        ->postJson(route('posts.curtir', $post))
+        ->assertOk()
+        ->assertJson(['curtido' => true]);
+
+    $this->assertDatabaseHas('post_curtidas', [
+        'user_id' => $user->id,
+        'post_id' => $post->id,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('posts.saved', ['tab' => 'feed']))
+        ->assertOk()
+        ->assertSee('Post curtido que deve aparecer nos salvos.')
+        ->assertSee(route('posts.curtir', $post), false);
+
+    $this->actingAs($user)
+        ->from(route('posts.saved', ['tab' => 'feed']))
+        ->post(route('posts.curtir', $post))
+        ->assertRedirect(route('posts.saved', ['tab' => 'feed']));
+
+    $this->assertDatabaseMissing('post_curtidas', [
+        'user_id' => $user->id,
+        'post_id' => $post->id,
+    ]);
+});
+
 test('saved posts are separated by type and grouped by saving date', function () {
     $this->travelTo(now()->startOfMonth()->addDays(19));
 
@@ -262,7 +308,7 @@ test('saved posts are separated by type and grouped by saving date', function ()
         ->assertNotFound();
 });
 
-test('privileged users can edit and delete any post while regular users can only edit their own post once', function () {
+test('privileged users can edit and delete any post while owners can edit and delete their own post or marketplace item', function () {
     $admin = User::factory()->create(['role' => 'admin']);
     $premium = User::factory()->create(['role' => 'premium']);
     $regular = User::factory()->create();
@@ -289,17 +335,38 @@ test('privileged users can edit and delete any post while regular users can only
         ->assertRedirect(route('posts.index'));
 
     $this->actingAs($regular)
-        ->put(route('posts.update', $ownPost), ['content' => 'Segunda edição indevida.'])
-        ->assertRedirect(route('posts.index'))
-        ->assertSessionHas('error', 'Esta publicação já foi editada e não pode ser alterada novamente.');
+        ->put(route('posts.update', $ownPost), ['content' => 'Segunda edição permitida pelo próprio autor.'])
+        ->assertRedirect(route('posts.index'));
+
+    $marketplacePost = Post::factory()->for($regular)->create([
+        'content' => 'Anúncio original.',
+        'post_type' => 'marketplace',
+        'price_type' => 'free',
+    ]);
+
+    $this->actingAs($regular)
+        ->put(route('posts.update', $marketplacePost), [
+            'content' => 'Anúncio editado.',
+            'price_type' => 'paid',
+            'price' => 30,
+        ])
+        ->assertRedirect(route('dashboard'));
+
+    $marketplacePost->refresh();
+    expect($marketplacePost->content)->toBe('Anúncio editado.')
+        ->and((float) $marketplacePost->price)->toBe(30.0);
 
     $this->actingAs($regular)
         ->put(route('posts.update', $adminPost), ['content' => 'Alteração indevida.'])
         ->assertForbidden();
 
     $this->actingAs($regular)
+        ->delete(route('posts.destroy', $ownPost))
+        ->assertRedirect(route('posts.index'));
+
+    $this->actingAs($regular)
         ->delete(route('posts.destroy', $regularPost))
-        ->assertForbidden();
+        ->assertRedirect(route('posts.index'));
 
     $this->actingAs($premium)
         ->delete(route('posts.destroy', $adminPost))

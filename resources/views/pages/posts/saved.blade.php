@@ -49,6 +49,15 @@
                                     $publicationUrl = $post->post_type === 'marketplace'
                                         ? route('dashboard').'#post-'.$post->id
                                         : route('posts.index').'#post-'.$post->id;
+                                    $isSaved = $post->savedByUsers->isNotEmpty();
+                                    $isLiked = $post->relationLoaded('curtidas')
+                                        && $post->curtidas->contains('user_id', auth()->id());
+                                    $removeUrl = $tab === 'feed' && $isLiked && ! $isSaved
+                                        ? route('posts.curtir', $post)
+                                        : route('posts.salvar', $post);
+                                    $removeLabel = $tab === 'feed' && $isLiked && ! $isSaved
+                                        ? __('Remover curtida')
+                                        : __('Remover dos salvos');
                                 @endphp
 
                                 <article class="group relative aspect-square overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
@@ -89,13 +98,13 @@
                                         </span>
                                     </a>
 
-                                    <form method="POST" action="{{ route('posts.salvar', $post) }}" class="absolute bottom-2 right-2 z-10">
+                                    <form method="POST" action="{{ $removeUrl }}" class="absolute bottom-2 right-2 z-10">
                                         @csrf
                                         <button
                                             type="submit"
                                             class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/95 text-zinc-700 shadow transition hover:bg-white hover:text-red-600 dark:bg-zinc-900/95 dark:text-zinc-200 dark:hover:text-red-400"
-                                            aria-label="{{ __('Remover dos salvos') }}"
-                                            title="{{ __('Remover dos salvos') }}"
+                                            aria-label="{{ $removeLabel }}"
+                                            title="{{ $removeLabel }}"
                                         >
                                             <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true">
                                                 <path d="M6 3.75h8A1.75 1.75 0 0 1 15.75 5.5V18L10 14.5 4.25 18V5.5A1.75 1.75 0 0 1 6 3.75Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>

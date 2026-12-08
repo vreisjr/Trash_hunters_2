@@ -91,4 +91,11 @@ class User extends Authenticatable implements PasskeyUser
         return $this->belongsToMany(Post::class, 'post_salvos')
             ->withTimestamps();
     }
+
+    /** @return BelongsToMany<Post, $this> */
+    public function likedPosts(): BelongsToMany
+    {
+        return $this->belongsToMany(Post::class, 'post_curtidas')
+            ->withTimestamps();
+    }
 }

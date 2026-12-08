@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Categoria;
 use App\Models\Coleta;
 use App\Models\Post;
+use App\Models\PostSalvo;
 use App\Models\User;
 use App\Notifications\SystemNotification;
 use Carbon\Carbon;
@@ -179,10 +180,6 @@ class PostController extends Controller
             abort(403);
         }
 
-        if (! $isPrivileged && $post->edited_at !== null) {
-            abort(403, 'Esta publicação já foi editada.');
-        }
-
         return view('pages.posts.edit', [
             'post' => $post,
         ]);
@@ -199,26 +196,26 @@ class PostController extends Controller
             abort(403);
         }
 
-        if (! $isPrivileged && $post->edited_at !== null) {
-            return redirect()
-                ->route('posts.index')
-                ->with(
-                    'error',
-                    'Esta publicação já foi editada e não pode ser alterada novamente.'
-                );
-        }
-
         $validated = $request->validate([
             'content' => ['required', 'string', 'max:5000'],
+            'price_type' => ['nullable', 'in:free,paid'],
+            'price' => ['nullable', 'required_if:price_type,paid', 'numeric', 'min:0.01', 'max:99999999.99'],
         ]);
 
         $post->update([
             'content' => $validated['content'],
+            'price_type' => $post->post_type === 'marketplace'
+                ? ($validated['price_type'] ?? $post->price_type)
+                : 'free',
+            'price' => $post->post_type === 'marketplace'
+                && ($validated['price_type'] ?? $post->price_type) === 'paid'
+                    ? $validated['price']
+                    : null,
             'edited_at' => now(),
         ]);
 
         return redirect()
-            ->route('posts.index')
+            ->route($post->post_type === 'marketplace' ? 'dashboard' : 'posts.index')
             ->with('status', 'Publicação atualizada com sucesso!');
     }
 
@@ -259,7 +256,7 @@ class PostController extends Controller
     public function toggleLike(
         Request $request,
         Post $post
-    ): JsonResponse {
+    ): JsonResponse|RedirectResponse {
         $userId = $request->user()->id;
 
         $curtida = $post->curtidas()
@@ -287,10 +284,17 @@ class PostController extends Controller
             }
         }
 
-        return response()->json([
-            'curtido' => $curtido,
-            'total' => $post->curtidas()->count(),
-        ]);
+        if ($request->expectsJson()) {
+            return response()->json([
+                'curtido' => $curtido,
+                'total' => $post->curtidas()->count(),
+            ]);
+        }
+
+        return back()->with(
+            'status',
+            $curtido ? 'Postagem curtida.' : 'Curtida removida.'
+        );
     }
 
     public function toggleSave(Request $request, Post $post): JsonResponse|RedirectResponse
@@ -325,22 +329,57 @@ class PostController extends Controller
     {
         $tab = $request->query('tab', 'feed');
         abort_unless(\in_array($tab, ['feed', 'marketplace'], true), 404);
+        $userId = $request->user()->id;
 
-        $posts = $request->user()
-            ->savedPosts()
-            ->where('posts.post_type', $tab)
-            ->with(['user', 'categorias', 'attachments'])
-            ->orderByPivot('created_at', 'desc')
-            ->paginate(10)
-            ->withQueryString();
+        if ($tab === 'feed') {
+            $posts = Post::query()
+                ->where('post_type', 'feed')
+                ->where(function ($query) use ($userId): void {
+                    $query
+                        ->whereHas('savedByUsers', fn ($saved) => $saved->whereKey($userId))
+                        ->orWhereHas('curtidas', fn ($liked) => $liked->where('user_id', $userId));
+                })
+                ->with([
+                    'user',
+                    'categorias',
+                    'attachments',
+                    'savedByUsers' => fn ($query) => $query->whereKey($userId),
+                    'curtidas' => fn ($query) => $query->where('user_id', $userId),
+                ])
+                ->latest()
+                ->paginate(10)
+                ->withQueryString();
+        } else {
+            $posts = $request->user()
+                ->savedPosts()
+                ->where('posts.post_type', $tab)
+                ->with(['user', 'categorias', 'attachments'])
+                ->orderByPivot('created_at', 'desc')
+                ->paginate(10)
+                ->withQueryString();
+        }
 
         $weekStartsAt = now()->startOfWeek(WeekDay::Monday->value);
         $monthStartsAt = now()->startOfMonth();
         $postGroups = $posts->getCollection()->groupBy(
-            static function (Post $post) use ($weekStartsAt, $monthStartsAt): string {
-                /** @var Pivot $pivot */
-                $pivot = $post->getRelation('pivot');
-                $savedAt = $pivot->getAttribute('created_at');
+            static function (Post $post) use ($weekStartsAt, $monthStartsAt, $userId): string {
+                $savedAt = null;
+
+                if ($post->relationLoaded('pivot') && $post->getRelation('pivot') instanceof Pivot) {
+                    $savedAt = $post->getRelation('pivot')->getAttribute('created_at');
+                }
+
+                if ($savedAt === null) {
+                    $savedAt = PostSalvo::query()
+                        ->where('post_id', $post->id)
+                        ->where('user_id', $userId)
+                        ->value('created_at');
+                }
+
+                if ($savedAt === null && $post->relationLoaded('curtidas')) {
+                    $likedAt = $post->curtidas->first()?->created_at;
+                    $savedAt = $likedAt?->toDateTimeString();
+                }
 
                 if ($savedAt === null) {
                     return 'older';
@@ -373,14 +412,14 @@ class PostController extends Controller
     ): RedirectResponse {
         $user = $request->user();
 
-        if (! $user->isModerator()) {
+        if (! $user->isModerator() && $post->user_id !== $user->id) {
             abort(403);
         }
 
         $post->delete();
 
         return redirect()
-            ->route('posts.index')
+            ->route($post->post_type === 'marketplace' ? 'dashboard' : 'posts.index')
             ->with('status', 'Publicação excluída com sucesso!');
     }
 }
