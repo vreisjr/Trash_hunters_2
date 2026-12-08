@@ -194,7 +194,6 @@
             <div class="recovery-empty">
                 <h2>{{ __('Ainda não há resíduos publicados') }}</h2>
                 <p>{{ __('Seja a primeira pessoa a publicar um item para reaproveitamento.') }}</p>
-                <a class="recovery-publish-button" href="{{ auth()->check() ? route('posts.create') : route('login') }}">{{ __('Anunciar Venda') }}</a>
             </div>
         @else
             @foreach ($marketplaceSections as $sectionType => $sectionTitle)

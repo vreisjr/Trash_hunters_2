@@ -46,6 +46,17 @@ test('authenticated users can visit the dashboard with posts linked to their aut
         ->assertSee('Valor em reais');
 });
 
+test('empty marketplace does not show a second announcement button', function () {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('Ainda não há resíduos publicados')
+        ->assertSee('<button class="recovery-publish-button"', false)
+        ->assertDontSee('<a class="recovery-publish-button" href="'.route('posts.create').'"', false);
+});
+
 test('dashboard groups marketplace listings into sales and donations or exchanges', function () {
     $user = User::factory()->create();
     $sale = Post::factory()->for($user)->marketplace()->paid()->create([
