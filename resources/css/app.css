@@ -1121,6 +1121,7 @@ select:focus[data-flux-control] {
         width: 19rem !important;
         background: #042f2e !important;
         border-color: #042f2e !important;
+        border-radius: 0 1.25rem 1.25rem 0 !important;
         color: #ffffff !important;
         transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
         box-shadow: 4px 0 24px rgba(4, 47, 46, 0.12);
@@ -1483,6 +1484,10 @@ select:focus[data-flux-control] {
         font-size: 0.68rem !important;
         font-weight: 700 !important;
         opacity: 1 !important;
+    }
+    .trash-sidebar-group-emphasized > div:first-child > div,
+    .trash-sidebar-group-emphasized [data-flux-sidebar-group-heading] {
+        font-size: 0.8rem !important;
     }
     [data-flux-main] {
         max-width: none !important;

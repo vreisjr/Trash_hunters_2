@@ -23,7 +23,7 @@
 
                 <flux:separator variant="subtle" class="my-2" />
 
-                <flux:sidebar.group :heading="__('Você')" class="trash-sidebar-group">
+                <flux:sidebar.group :heading="__('Você')" class="trash-sidebar-group trash-sidebar-group-emphasized">
                     <flux:sidebar.item icon="bell" :href="route('notifications.index')" :current="request()->routeIs('notifications.*')" wire:navigate>
                         {{ __('Notificações') }}
                         @if (auth()->user()->unreadNotifications()->count() > 0)
@@ -44,7 +44,7 @@
 
                 <flux:separator variant="subtle" class="my-2" />
 
-                <flux:sidebar.group :heading="__('Descobrir')" class="trash-sidebar-group">
+                <flux:sidebar.group :heading="__('Descobrir')" class="trash-sidebar-group trash-sidebar-group-emphasized">
                     <flux:sidebar.item icon="light-bulb" href="#">
                         {{ __('Curiosidades') }}
                     </flux:sidebar.item>
@@ -56,7 +56,7 @@
 
                 <flux:separator variant="subtle" class="my-2" />
 
-                <flux:sidebar.group :heading="__('Comunidade')" class="trash-sidebar-group">
+                <flux:sidebar.group :heading="__('Comunidade')" class="trash-sidebar-group trash-sidebar-group-emphasized">
                     <flux:sidebar.item icon="play" href="{{ route('jogo') }}">
                         {{ __('Jogos') }}
                     </flux:sidebar.item>
