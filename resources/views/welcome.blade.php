@@ -90,9 +90,9 @@
             <span>Trash Hunters</span>
         </a>
         <div class="nav-links">
-            <a href="#materiais">Materiais</a>
-            <a href="#impacto">Nosso impacto</a>
-            <a href="#pontos">Pontos de coleta</a>
+            <a href="/dashboard">Materiais</a>
+            <a href="/dashboard">Nosso impacto</a>
+            <a href="/pontos-de-coleta">Pontos de coleta</a>
         </div>
         @auth
             <a class="nav-action" href="/dashboard">Meu Marketplace {!! $icon('arrow', 18) !!}</a>
@@ -120,97 +120,6 @@
             <div class="art-leaf">{!! $icon('leaf', 54) !!}</div>
         </div>
     </section>
-
-    <section class="impact-strip" id="impacto">
-        <div><strong>97%</strong><span>do alumínio pode ser reciclado</span></div>
-        <div><strong>5×</strong><span>menos energia para reciclar</span></div>
-        <div><strong>1 ação</strong><span>já muda o caminho do resíduo</span></div>
-    </section>
-
-    <section class="materials-section" id="materiais">
-        <div class="section-heading">
-            <div>
-                <span class="section-kicker">Explore por material</span>
-                <h2>O que você vai descartar hoje?</h2>
-            </div>
-            <p>Escolha uma categoria e descubra como preparar cada item para a reciclagem.</p>
-        </div>
-
-        <div class="category-tabs" role="tablist" aria-label="Tipos de lixo reciclável">
-            @foreach ($categories as $category)
-                <button class="category-tab {{ $loop->first ? 'active' : '' }}" type="button" role="tab"
-                        data-tab="{{ $category['id'] }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}"
-                        aria-controls="category-panel-{{ $category['id'] }}">
-                    {!! $icon($category['icon'], 21) !!}
-                    {{ $category['label'] }}
-                </button>
-            @endforeach
-        </div>
-
-        @foreach ($categories as $category)
-            <div class="category-panel accent-{{ $category['accent'] }}" id="category-panel-{{ $category['id'] }}"
-                 role="tabpanel" data-panel="{{ $category['id'] }}" @if (! $loop->first) hidden @endif>
-                <div class="panel-intro">
-                    <div class="panel-count">{{ $category['count'] }}</div>
-                    <h3>{{ $category['title'] }}</h3>
-                    <p>{{ $category['description'] }}</p>
-                    <a href="#pontos">Ver pontos de coleta {!! $icon('arrow', 18) !!}</a>
-                </div>
-                <div class="item-grid">
-                    @foreach ($category['items'] as [$name, $tip, $itemIcon])
-                        <article class="material-card">
-                            <span class="item-number">0{{ $loop->iteration }}</span>
-                            <div class="item-icon">{!! $icon($itemIcon, 34) !!}</div>
-                            <h4>{{ $name }}</h4>
-                            <p>{{ $tip }}</p>
-                            <span class="card-arrow">{!! $icon('arrow', 19) !!}</span>
-                        </article>
-                    @endforeach
-                </div>
-            </div>
-        @endforeach
-    </section>
-
-    <section class="dropoff-section" id="pontos">
-        <div class="dropoff-map" aria-hidden="true">
-            <div class="map-line line-one"></div>
-            <div class="map-line line-two"></div>
-            @foreach (['one', 'two', 'three'] as $pin)
-                <span class="map-pin pin-{{ $pin }}">{!! $icon('pin', 27) !!}</span>
-            @endforeach
-        </div>
-        <div class="dropoff-copy">
-            <span class="section-kicker light">Perto de você</span>
-            <h2>Seu resíduo tem um destino melhor.</h2>
-            <p>Encontre ecopontos, cooperativas e locais de coleta seletiva na sua região.</p>
-            <a class="light-action" href="#inicio">Buscar ponto de coleta {!! $icon('arrow', 19) !!}</a>
-        </div>
-    </section>
-
-    <footer>
-        <a class="brand footer-brand" href="#inicio">
-            <span class="brand-mark">{!! $logo !!}</span>
-            <span>Trash Hunters</span>
-        </a>
-        <p>Menos lixo. Mais ciclos. Um planeta mais vivo.</p>
-        <span class="footer-meta">Projeto educacional sobre reciclagem</span>
-    </footer>
 </main>
-
-<script>
-    document.querySelectorAll('[data-tab]').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-            var id = tab.dataset.tab;
-            document.querySelectorAll('[data-tab]').forEach(function (t) {
-                var on = t === tab;
-                t.classList.toggle('active', on);
-                t.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-            document.querySelectorAll('[data-panel]').forEach(function (p) {
-                p.hidden = p.dataset.panel !== id;
-            });
-        });
-    });
-</script>
 </body>
 </html>
