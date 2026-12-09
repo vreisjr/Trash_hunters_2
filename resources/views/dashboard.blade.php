@@ -25,7 +25,7 @@
             @auth
                 <button class="recovery-publish-button" type="button" id="open-publish-panel" aria-expanded="false" aria-controls="publish-panel">
                     <span aria-hidden="true">+</span>
-                    {{ __('Anunciar Venda') }}
+                    {{ __('Anunciar material') }}
                 </button>
             @else
                 <a class="recovery-publish-button" href="{{ route('login') }}">{{ __('Entrar para anunciar') }}</a>
@@ -103,7 +103,7 @@
 
                 <div class="recovery-publish-form-actions">
                     <button class="recovery-panel-cancel" type="button" id="cancel-publish-panel">{{ __('Cancelar') }}</button>
-                    <button class="recovery-publish-button" type="submit">{{ __('Anunciar Venda') }}</button>
+                    <button class="recovery-publish-button" type="submit">{{ __('Anunciar material') }}</button>
                 </div>
             </form>
         </section>

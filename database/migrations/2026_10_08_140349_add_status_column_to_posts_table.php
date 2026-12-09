@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('posts', function (Blueprint $table) {
-            $table->string('status')->default('disnível')->after('district');
+            $table->string('status')->default('disponível')->after('district');
         });
     }
 

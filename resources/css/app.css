@@ -325,7 +325,7 @@ select:focus[data-flux-control] {
     .recovery-search-bar {
         display: flex;
         align-items: center;
-        min-height: 3.25rem;
+        min-height: 3.75rem;
         margin-bottom: 1rem;
         overflow: hidden;
         border: 1px solid #e4ece8;
@@ -1025,7 +1025,7 @@ select:focus[data-flux-control] {
         }
 
         .recovery-search-field {
-            min-height: 3rem;
+            min-height: 3.5rem;
         }
 
         .recovery-location-field {
