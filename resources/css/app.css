@@ -3627,3 +3627,29 @@ footer p {
   }
 }
 
+
+/* Botões de categoria: ocupam a linha inteira, com larguras iguais */
+.recovery-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.recovery-filter {
+  flex: 1 1 0;      /* divide o espaço igualmente */
+  width: auto;      /* remove o width: 96px fixo */
+  min-width: 0;
+  height: 38px;
+}
+
+/* Celular: quebra em linhas, 3 botões por linha */
+@media (max-width: 640px) {
+  .recovery-filters {
+    flex-wrap: wrap;
+  }
+
+  .recovery-filter {
+    flex: 1 1 calc(33.333% - 10px);
+  }
+}
