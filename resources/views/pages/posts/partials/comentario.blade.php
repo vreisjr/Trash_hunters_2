@@ -13,7 +13,7 @@
         <div class="comentario-acoes">
             <span>{{ $comentario->created_at->diffForHumans() }}</span>
 
-            <button type="button" class="btn-curtir-comentario" data-id="{{ $comentario->id }}" aria-label="Curtir comentário" style="color:{{ $comentario->curtidoPor(auth()->id()) ? '#e0245e' : '#8e8e8e' }};">
+            <button type="button" class="btn-curtir-comentario" data-id="{{ $comentario->id }}" aria-label="Curtir comentário" style="color:{{ $comentario->curtidoPor(auth()->id()) ? '#e0245e' : '#44564F' }};">
                 <i class="fa-{{ $comentario->curtidoPor(auth()->id()) ? 'solid' : 'regular' }} fa-heart"></i>
                 <span class="curtidas-total-label" {{ $comentario->curtidas->count() ? '' : 'style=display:none;' }}>
                     <span class="curtidas-total">{{ $comentario->curtidas->count() }}</span>

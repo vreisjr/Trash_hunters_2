@@ -51,7 +51,7 @@
     .historico { max-width: 900px; margin: 0 auto; padding: 1rem; }
     .historico-filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; align-items: center; }
     .historico-tabela { width: 100%; border-collapse: collapse; }
-    .historico-tabela th, .historico-tabela td { padding: .6rem; border-bottom: 1px solid #ddd; text-align: left; }
+    .historico-tabela th, .historico-tabela td { padding: .6rem; border-bottom: 1px solid #DCE3E0; text-align: left; }
     .historico-paginacao { margin-top: 1rem; }
 </style>
 </x-layouts::app>

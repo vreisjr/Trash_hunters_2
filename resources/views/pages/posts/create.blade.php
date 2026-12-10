@@ -5,7 +5,7 @@
         <div>
             <h1 class="text-2xl font-semibold">{{ __('Editar post') }}</h1>
 
-            <p class="text-sm text-[#706f6c] dark:text-[#A1A09A]">
+            <p class="text-sm text-[#44564F] dark:text-[#44564F]">
                 {{ __('Corrija o conteúdo da sua publicação. A publicação só pode ser editada uma vez.') }}
             </p>
         </div>
@@ -71,7 +71,7 @@
 
                 <a
                     href="{{ route('posts.index') }}"
-                    class="rounded-sm border border-[#19140035] px-5 py-1.5 text-sm hover:border-[#1915014a] dark:border-[#3E3E3A] dark:hover:border-[#62605b]"
+                    class="rounded-sm border border-[#19140035] px-5 py-1.5 text-sm hover:border-[#1915014a] dark:border-[#0B3B32] dark:hover:border-[#44564F]"
                 >
                     {{ __('Cancelar') }}
                 </a>

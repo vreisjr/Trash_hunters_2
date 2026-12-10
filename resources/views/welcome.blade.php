@@ -94,11 +94,23 @@
             <a href="/dashboard">Nosso impacto</a>
             <a href="/pontos-de-coleta">Pontos de coleta</a>
         </div>
-        @auth
-            <a class="nav-action" href="/dashboard">Meu Marketplace {!! $icon('arrow', 18) !!}</a>
-        @else
-            <a class="nav-action" href="{{ route('login') }}">Entrar {!! $icon('arrow', 18) !!}</a>
-        @endauth
+        <div class="nav-auth-actions">
+            @auth
+                <form class="nav-auth-form" method="POST" action="{{ route('auth.guest-destination') }}">
+                    @csrf
+                    <input type="hidden" name="destination" value="login">
+                    <button class="nav-action" type="submit">Entrar {!! $icon('arrow', 18) !!}</button>
+                </form>
+                <form class="nav-auth-form" method="POST" action="{{ route('auth.guest-destination') }}">
+                    @csrf
+                    <input type="hidden" name="destination" value="register">
+                    <button class="nav-action" type="submit">Cadastrar-se</button>
+                </form>
+            @else
+                <a class="nav-action" href="{{ route('login') }}">Entrar {!! $icon('arrow', 18) !!}</a>
+                <a class="nav-action" href="{{ route('register') }}">Cadastrar-se</a>
+            @endauth
+        </div>
     </nav>
 
     <section class="hero" id="inicio">

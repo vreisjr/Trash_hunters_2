@@ -36,7 +36,7 @@
             @if ($post->media_path)
                 <div style="margin:10px 0;">
 
-                    <p style="font-size:13px; color:#777; margin-bottom:8px;">
+                    <p style="font-size:13px; color:#44564F; margin-bottom:8px;">
                         {{ __('Foto/Vídeo da publicação') }}
                     </p>
 
@@ -58,7 +58,7 @@
 
                     @endif
 
-                    <p style="font-size:12px; color:#888; margin-top:6px;">
+                    <p style="font-size:12px; color:#44564F; margin-top:6px;">
                         {{ __('A foto ou vídeo não pode ser alterado.') }}
                     </p>
 
@@ -73,7 +73,7 @@
                     <a
                         href="https://www.google.com/maps?q={{ $post->latitude }},{{ $post->longitude }}"
                         target="_blank"
-                        style="display:inline-block; background:#e3f2fd; color:#1565c0; padding:6px 12px; border-radius:999px; font-size:12px; text-decoration:none;"
+                        style="display:inline-block; background:#e3f2fd; color:#1D4ED8; padding:6px 12px; border-radius:999px; font-size:12px; text-decoration:none;"
                     >
                         <i class="fa-solid fa-location-dot"></i>
                         {{ $post->address ?? 'Ver localização no mapa' }}
@@ -88,7 +88,7 @@
                     <label for="price_type" style="display:block; font-size:13px; font-weight:600; margin-bottom:6px;">
                         {{ __('Como será disponibilizado?') }}
                     </label>
-                    <select name="price_type" id="price_type" form="form-editar-postagem" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;">
+                    <select name="price_type" id="price_type" form="form-editar-postagem" style="width:100%; padding:10px; border:1px solid #DCE3E0; border-radius:8px;">
                         <option value="free" @selected(old('price_type', $post->price_type) === 'free')>{{ __('Grátis') }}</option>
                         <option value="paid" @selected(old('price_type', $post->price_type) === 'paid')>{{ __('Venda') }}</option>
                     </select>
@@ -104,7 +104,7 @@
                         min="0.01"
                         step="0.01"
                         value="{{ old('price', $post->price) }}"
-                        style="width:100%; padding:10px; border:1px solid #ddd; border-radius:8px;"
+                        style="width:100%; padding:10px; border:1px solid #DCE3E0; border-radius:8px;"
                     >
                 </div>
             @endif
@@ -146,7 +146,7 @@
 
                     <a
                         href="{{ route($post->post_type === 'marketplace' ? 'dashboard' : 'posts.index') }}"
-                        style="display:inline-block; padding:10px 18px; border:1px solid #ddd; border-radius:8px; text-decoration:none; color:#555; background:#fff;"
+                        style="display:inline-block; padding:10px 18px; border:1px solid #DCE3E0; border-radius:8px; text-decoration:none; color:#44564F; background:#fff;"
                     >
                         {{ __('Cancelar') }}
                     </a>

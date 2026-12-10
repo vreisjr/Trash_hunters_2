@@ -56,7 +56,7 @@
     max-width: 1100px;
     margin: 0 auto;
     padding: 35px 40px;
-    color: #183b36;
+    color: #0B3B32;
     box-sizing: border-box;
 }
 
@@ -64,7 +64,7 @@
 .historico h1 {
     font-size: 28px;
     font-weight: 700;
-    color: #073f38;
+    color: #0B3B32;
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 }
@@ -74,7 +74,7 @@
     display: block;
     width: 55px;
     height: 4px;
-    background: #16b99b;
+    background: #0B7A66;
     border-radius: 5px;
     margin-top: 12px;
 }
@@ -88,18 +88,18 @@
     padding: 22px;
     margin: 25px 0;
     background: #ffffff;
-    border: 1px solid #e1eeea;
+    border: 1px solid #E3F1EC;
     border-radius: 14px;
-    box-shadow: 0 3px 12px rgba(5, 63, 56, 0.05);
+    box-shadow: 0 3px 12px rgba(11, 59, 50, 0.05);
 }
 
 .historico-filtros input,
 .historico-filtros select {
     padding: 11px 13px;
-    border: 1px solid #d6e5e0;
+    border: 1px solid #E3F1EC;
     border-radius: 8px;
-    background: #fafffd;
-    color: #254a43;
+    background: #E3F1EC;
+    color: #0B3B32;
     font-size: 14px;
     outline: none;
     transition: 0.2s;
@@ -107,8 +107,8 @@
 
 .historico-filtros input:focus,
 .historico-filtros select:focus {
-    border-color: #16b99b;
-    box-shadow: 0 0 0 3px rgba(22, 185, 155, 0.12);
+    border-color: #0B7A66;
+    box-shadow: 0 0 0 3px rgba(11, 122, 102, 0.12);
 }
 
 .historico-filtros input[name="busca"] {
@@ -121,7 +121,7 @@
     gap: 7px;
     font-size: 13px;
     font-weight: 600;
-    color: #31574e;
+    color: #0B3B32;
 }
 
 /* Botões */
@@ -129,7 +129,7 @@
     padding: 11px 20px;
     border: none;
     border-radius: 8px;
-    background: #087d6b;
+    background: #0B3B32;
     color: white;
     font-weight: 600;
     cursor: pointer;
@@ -137,12 +137,12 @@
 }
 
 .historico-filtros button:hover {
-    background: #065d50;
+    background: #0B3B32;
 }
 
 .historico-filtros a {
     padding: 11px 15px;
-    color: #087d6b;
+    color: #0B3B32;
     text-decoration: none;
     font-size: 14px;
     font-weight: 600;
@@ -159,15 +159,15 @@
     border-spacing: 0;
     overflow: hidden;
     background: #ffffff;
-    border: 1px solid #e1eeea;
+    border: 1px solid #E3F1EC;
     border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(5, 63, 56, 0.05);
+    box-shadow: 0 3px 12px rgba(11, 59, 50, 0.05);
 }
 
 .historico-tabela th {
     padding: 17px 20px;
-    background: #e9f6f2;
-    color: #07594c;
+    background: #E3F1EC;
+    color: #0B3B32;
     text-align: left;
     font-size: 13px;
     font-weight: 700;
@@ -175,8 +175,8 @@
 
 .historico-tabela td {
     padding: 17px 20px;
-    border-top: 1px solid #edf2f0;
-    color: #49635d;
+    border-top: 1px solid #E3F1EC;
+    color: #0B7A66;
     font-size: 14px;
 }
 
@@ -185,7 +185,7 @@
 }
 
 .historico-tabela tbody tr:hover {
-    background: #f3faf7;
+    background: #E3F1EC;
 }
 
 /* Paginação */

@@ -9,22 +9,22 @@
 
 /* 1. Design tokens */
 :root {
-  --ink: #12251a;
-  --forest: #173f2a;
-  --green: #1d6b42;
-  --lime: #b8ef62;
-  --mint: #dff6e7;
-  --mint-deep: #b8e9c9;
-  --paper: #f3f5ec;
+  --ink: #0B3B32;
+  --forest: #0B3B32;
+  --green: #0B3B32;
+  --lime: #B8C7C2;
+  --mint: #E3F1EC;
+  --mint-deep: #E3F1EC;
+  --paper: #E3F1EC;
   --white: #ffffff;
-  --line: #cad5c8;
-  --muted: #647067;
+  --line: #E3F1EC;
+  --muted: #44564F;
   --yellow: #f5da62;
   --blue: #a9d9ef;
   --orange: #f3b37b;
   --purple: #c8b5e9;
   --red: #f7b3b3;
-  --silver: #cdd6e0;
+  --silver: #DCE3E0;
   --radius-sm: 12px;
   --radius-md: 20px;
   --radius-lg: 32px;
@@ -39,7 +39,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "DM Sans", sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -78,7 +78,7 @@ a {
   align-items: center;
   gap: 10px;
   color: var(--ink);
-  font-family: "Manrope", sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-weight: 800;
   letter-spacing: -0.04em;
   text-decoration: none;
@@ -186,7 +186,7 @@ a {
 .hero h1 {
   max-width: 900px;
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: clamp(58px, 7.2vw, 112px);
   font-weight: 800;
   letter-spacing: -0.075em;
@@ -348,7 +348,7 @@ a {
 .impact-strip strong {
   flex: none;
   color: var(--lime);
-  font-family: "Manrope", sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 31px;
   letter-spacing: -0.05em;
 }
@@ -388,7 +388,7 @@ a {
 .dropoff-copy h2 {
   max-width: 760px;
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: clamp(42px, 5vw, 72px);
   font-weight: 800;
   letter-spacing: -0.065em;
@@ -501,7 +501,7 @@ a {
 
 .panel-intro h3 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: clamp(32px, 3.3vw, 50px);
   font-weight: 800;
   letter-spacing: -0.06em;
@@ -581,7 +581,7 @@ a {
 
 .material-card h4 {
   margin: 0 0 7px;
-  font-family: "Manrope", sans-serif;
+  font-family: 'Instrument Sans', sans-serif;
   font-size: 17px;
   letter-spacing: -0.03em;
 }

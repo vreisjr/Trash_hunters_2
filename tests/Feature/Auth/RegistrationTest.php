@@ -9,7 +9,11 @@ beforeEach(function () {
 test('registration screen can be rendered', function () {
     $response = $this->get(route('register'));
 
-    $response->assertOk();
+    $response
+        ->assertOk()
+        ->assertSee('Crie sua conta')
+        ->assertSee('Tipo de conta')
+        ->assertSee('Criar conta');
 });
 
 test('new users can register', function () {

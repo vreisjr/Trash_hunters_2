@@ -6,10 +6,23 @@ use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PontoColetaController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 Route::get('dashboard', [PostController::class, 'dashboard'])->name('dashboard');
+Route::post('/auth/guest-destination', function (Request $request) {
+    $validated = $request->validate([
+        'destination' => ['required', 'in:login,register'],
+    ]);
+
+    Auth::guard('web')->logout();
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    return redirect()->route($validated['destination']);
+})->middleware('auth')->name('auth.guest-destination');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/notificacoes', [NotificationController::class, 'index'])->name('notifications.index');

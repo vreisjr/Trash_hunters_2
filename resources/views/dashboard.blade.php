@@ -3,7 +3,7 @@
 
         {{-- Mensagens de sucesso/erro da coleta --}}
         @session('status')
-            {{-- <div style="background:#ffffff; color:#374151; padding:14px 18px; border-radius:12px; margin-bottom:16px;"> --}}
+            {{-- <div style="background:#ffffff; color:#0B3B32; padding:14px 18px; border-radius:12px; margin-bottom:16px;"> --}}
             <div class="bg-white text-gray-700 px-[18px] py-[14px] rounded-xl mb-4">
                 {{ $value }}
             </div>
@@ -145,7 +145,7 @@
 
         @php
             $categoryFilterColors = [
-                'all' => ['background' => '#059669', 'text' => '#ffffff'],
+                'all' => ['background' => '#0B7A66', 'text' => '#ffffff'],
                 'eletrônico' => ['background' => '#f97316', 'text' => '#ffffff'],
                 'metal' => ['background' => '#facc15', 'text' => '#1f2937'],
                 'orgânico' => ['background' => '#8b4513', 'text' => '#ffffff'],
@@ -308,7 +308,7 @@
                                 @csrf
                                 <button
                                     type="submit"
-                                    style="width:100%; padding:9px 14px; border:1px solid #059669; background:#059669; color:#ffffff; border-radius:999px; cursor:pointer; font-weight:600; font-size:13px;"
+                                    style="width:100%; padding:9px 14px; border:1px solid #0B7A66; background:#0B7A66; color:#ffffff; border-radius:999px; cursor:pointer; font-weight:600; font-size:13px;"
                                 >
                                     {{ __('Coletar') }}
                                 </button>

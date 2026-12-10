@@ -5,7 +5,7 @@
         <main class="preview-container">
 
         @session('status')
-            <div style="background:#ffffff; color:#374151; padding:14px 18px; border-radius:12px;">
+            <div style="background:#ffffff; color:#0B3B32; padding:14px 18px; border-radius:12px;">
                 {{ $value }}
             </div>
         @endsession
@@ -93,7 +93,7 @@
 
                         <div
                             id="dropdown-categoria"
-                            style="display:none; position:absolute; bottom:110%; left:0; background:#fff; border:1px solid #ddd; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); z-index:50; min-width:200px;"
+                            style="display:none; position:absolute; bottom:110%; left:0; background:#fff; border:1px solid #DCE3E0; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); z-index:50; min-width:200px;"
                         >
 
                             @foreach ($categorias as $categoria)
@@ -119,12 +119,12 @@
 
                             @endforeach
 
-                            <div style="padding:8px 14px; border-top:1px solid #eee; text-align:right;">
+                            <div style="padding:8px 14px; border-top:1px solid #EDF1EF; text-align:right;">
 
                                 <button
                                     type="button"
                                     id="btn-fechar-categorias"
-                                    style="background:none; border:none; color:#374151; font-weight:600; cursor:pointer; font-size:12px;"
+                                    style="background:none; border:none; color:#0B3B32; font-weight:600; cursor:pointer; font-size:12px;"
                                 >
                                     {{ __('Concluir') }}
                                 </button>
@@ -163,7 +163,7 @@
                         id="input-busca-endereco"
                         placeholder="{{ __('Digite um endereço...') }}"
                         autocomplete="off"
-                        style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; font-size:14px;"
+                        style="width:100%; padding:10px; border:1px solid #B8C7C2; border-radius:8px; font-size:14px;"
                     >
 
                     <div
@@ -176,7 +176,7 @@
                         <button
                             type="button"
                             id="btn-cancelar-local"
-                            style="padding:8px 16px; border:none; background:#eee; border-radius:8px; cursor:pointer;"
+                            style="padding:8px 16px; border:none; background:#EDF1EF; border-radius:8px; cursor:pointer;"
                         >
                             {{ __('Cancelar') }}
                         </button>
@@ -184,7 +184,7 @@
                         <button
                             type="button"
                             id="btn-confirmar-local"
-                            style="padding:8px 16px; border:1px solid #059669; background:#059669; color:#ffffff; border-radius:8px; cursor:pointer;"
+                            style="padding:8px 16px; border:1px solid #0B7A66; background:#0B7A66; color:#ffffff; border-radius:8px; cursor:pointer;"
                         >
                             {{ __('Usar esta localização') }}
                         </button>
@@ -215,7 +215,7 @@
                         <button
                             type="button"
                             id="btn-confirmacao-nao"
-                            style="padding:8px 20px; border:none; background:#eee; border-radius:8px; cursor:pointer;"
+                            style="padding:8px 20px; border:none; background:#EDF1EF; border-radius:8px; cursor:pointer;"
                         >
                             {{ __('Não') }}
                         </button>
@@ -223,7 +223,7 @@
                         <button
                             type="button"
                             id="btn-confirmacao-sim"
-                            style="padding:8px 20px; border:1px solid #059669; background:#059669; color:#ffffff; border-radius:8px; cursor:pointer;"
+                            style="padding:8px 20px; border:1px solid #0B7A66; background:#0B7A66; color:#ffffff; border-radius:8px; cursor:pointer;"
                         >
                             {{ __('Sim') }}
                         </button>
@@ -331,7 +331,7 @@
                             <a
                                 href="https://www.google.com/maps?q={{ $post->latitude }},{{ $post->longitude }}"
                                 target="_blank"
-                                style="background:#e3f2fd; color:#1565c0; padding:4px 10px; border-radius:999px; font-size:12px; text-decoration:none;"
+                                style="background:#e3f2fd; color:#1D4ED8; padding:4px 10px; border-radius:999px; font-size:12px; text-decoration:none;"
                             >
 
                                 <i class="fa-solid fa-location-dot"></i>
@@ -399,7 +399,7 @@
                                 type="button"
                                 class="post-action-button btn-curtir-post"
                                 data-id="{{ $post->id }}"
-                                style="color:{{ $post->curtidoPor(auth()->id()) ? '#e0245e' : '#8e8e8e' }};"
+                                style="color:{{ $post->curtidoPor(auth()->id()) ? '#e0245e' : '#44564F' }};"
                                 aria-label="Curtir publicação"
                                 title="Curtir"
                             >
@@ -510,7 +510,7 @@
 
                             <div
                                 class="emoji-bar"
-                                style="display:flex; gap:12px; padding:8px 0 4px; border-top:1px solid #eee; margin-top:4px; font-size:18px;"
+                                style="display:flex; gap:12px; padding:8px 0 4px; border-top:1px solid #EDF1EF; margin-top:4px; font-size:18px;"
                             >
 
                                 <button type="button" class="btn-emoji" style="background:none; border:none; cursor:pointer;">❤️</button>
@@ -544,7 +544,7 @@
 
                                 <button
                                     type="submit"
-                                    style="background:none; border:none; color:#374151; font-weight:600; font-size:13px; cursor:pointer;"
+                                    style="background:none; border:none; color:#0B3B32; font-weight:600; font-size:13px; cursor:pointer;"
                                 >
                                     Publicar
                                 </button>
@@ -949,7 +949,7 @@
                             div.textContent = item.display_name;
 
                             div.style.cssText =
-                                'padding:8px; font-size:13px; cursor:pointer; border-bottom:1px solid #eee;';
+                                'padding:8px; font-size:13px; cursor:pointer; border-bottom:1px solid #EDF1EF;';
 
                             div.addEventListener('click', () => {
 
@@ -1117,8 +1117,8 @@
                     btnCategoriaLabel.textContent =
                         `${marcadas.length} categorias`;
 
-                    btnCategoria.style.borderColor = '#d1d5db';
-                    btnCategoria.style.color = '#374151';
+                    btnCategoria.style.borderColor = '#B8C7C2';
+                    btnCategoria.style.color = '#0B3B32';
 
                 }
 
@@ -1169,7 +1169,7 @@
                     icon.classList.remove('fa-solid');
                     icon.classList.add('fa-regular');
 
-                    btn.style.color = '#8e8e8e';
+                    btn.style.color = '#44564F';
 
                 }
 
@@ -1476,7 +1476,7 @@
                         icon.classList.remove('fa-solid');
                         icon.classList.add('fa-regular');
 
-                        btn.style.color = '#8e8e8e';
+                        btn.style.color = '#44564F';
 
                     } else {
 
@@ -1485,7 +1485,7 @@
                         icon.classList.remove('fa-regular');
                         icon.classList.add('fa-solid');
 
-                        btn.style.color = '#262626';
+                        btn.style.color = '#0B3B32';
 
                         const input = painel.querySelector(
                             'input[name="texto"]'
@@ -1762,7 +1762,7 @@
                                 icon.classList.remove('fa-solid');
                                 icon.classList.add('fa-regular');
 
-                                btnCurtir.style.color = '#8e8e8e';
+                                btnCurtir.style.color = '#44564F';
 
                             }
 
@@ -1799,7 +1799,7 @@
                         input.maxLength = 500;
 
                         input.style.cssText =
-                            'font-size:13px; border:1px solid #ccc; border-radius:4px; padding:2px 6px; margin-left:4px; width:70%;';
+                            'font-size:13px; border:1px solid #B8C7C2; border-radius:4px; padding:2px 6px; margin-left:4px; width:70%;';
 
                         textoSpan.replaceWith(input);
 

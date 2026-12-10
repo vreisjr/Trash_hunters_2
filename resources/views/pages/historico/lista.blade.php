@@ -122,51 +122,51 @@
 </div>
 
 <style>
-    .hist { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 3rem; color: #1f2937; }
+    .hist { max-width: 980px; margin: 0 auto; padding: 2rem 1.25rem 3rem; color: #0B3B32; }
 
     .hist-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
-    .hist-eyebrow { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #059669; margin-bottom: .35rem; }
+    .hist-eyebrow { display: block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0B7A66; margin-bottom: .35rem; }
     .hist-header h1 { font-size: 1.9rem; font-weight: 700; line-height: 1.15; margin: 0; }
-    .hist-header p { margin: .35rem 0 0; color: #6b7280; font-size: .95rem; }
-    .hist-total { background: #d1fae5; color: #065f46; padding: .45rem .9rem; border-radius: 999px; font-size: .85rem; }
+    .hist-header p { margin: .35rem 0 0; color: #44564F; font-size: .95rem; }
+    .hist-total { background: #E3F1EC; color: #0B3B32; padding: .45rem .9rem; border-radius: 999px; font-size: .85rem; }
     .hist-total strong { font-size: 1rem; }
 
-    .hist-card { background: #ffffff; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 4px 18px rgba(17, 24, 39, .05); }
+    .hist-card { background: #ffffff; border: 1px solid #DCE3E0; border-radius: 16px; box-shadow: 0 4px 18px rgba(11, 59, 50, .05); }
 
     .hist-filters { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: .9rem; align-items: end; padding: 1rem 1.1rem; margin-bottom: 1.1rem; }
     .hist-field { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
-    .hist-field span { font-size: .72rem; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .05em; }
-    .hist-field input, .hist-field select { width: 100%; padding: .6rem .75rem; border: 1px solid #d1d5db; border-radius: 10px; background: #fff; font-size: .9rem; color: #1f2937; }
-    .hist-field input:focus, .hist-field select:focus { outline: 2px solid #34d399; outline-offset: 1px; border-color: #059669; }
+    .hist-field span { font-size: .72rem; font-weight: 600; color: #44564F; text-transform: uppercase; letter-spacing: .05em; }
+    .hist-field input, .hist-field select { width: 100%; padding: .6rem .75rem; border: 1px solid #B8C7C2; border-radius: 10px; background: #fff; font-size: .9rem; color: #0B3B32; }
+    .hist-field input:focus, .hist-field select:focus { outline: 2px solid #0B7A66; outline-offset: 1px; border-color: #0B7A66; }
     .hist-actions { display: flex; gap: .5rem; }
 
-    .hist-btn { display: inline-flex; align-items: center; justify-content: center; padding: .6rem 1.1rem; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; color: #374151; font-size: .85rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s; }
-    .hist-btn:hover { background: #f3f4f6; }
-    .hist-btn-primary { background: #059669; border-color: #059669; color: #fff; }
-    .hist-btn-primary:hover { background: #047857; }
+    .hist-btn { display: inline-flex; align-items: center; justify-content: center; padding: .6rem 1.1rem; border: 1px solid #B8C7C2; border-radius: 999px; background: #fff; color: #0B3B32; font-size: .85rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s; }
+    .hist-btn:hover { background: #F7F8F7; }
+    .hist-btn-primary { background: #0B7A66; border-color: #0B7A66; color: #fff; }
+    .hist-btn-primary:hover { background: #0B3B32; }
     .hist-btn.is-disabled { opacity: .45; cursor: default; pointer-events: none; }
 
     .hist-table-wrap { overflow-x: auto; }
     .hist-table { width: 100%; border-collapse: collapse; }
-    .hist-table th { text-align: left; padding: .9rem 1.1rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #6b7280; background: #f9fafb; border-bottom: 1px solid #e5e7eb; }
-    .hist-table td { padding: .95rem 1.1rem; border-bottom: 1px solid #f1f5f9; font-size: .92rem; vertical-align: middle; }
+    .hist-table th { text-align: left; padding: .9rem 1.1rem; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #44564F; background: #F7F8F7; border-bottom: 1px solid #DCE3E0; }
+    .hist-table td { padding: .95rem 1.1rem; border-bottom: 1px solid #F7F8F7; font-size: .92rem; vertical-align: middle; }
     .hist-table tbody tr:last-child td { border-bottom: 0; }
-    .hist-table tbody tr:hover { background: #f0fdf9; }
+    .hist-table tbody tr:hover { background: #E3F1EC; }
     .hist-item { font-weight: 600; max-width: 360px; }
 
     .hist-person { display: inline-flex; align-items: center; gap: .6rem; }
-    .hist-avatar { width: 30px; height: 30px; border-radius: 50%; background: #a8e6a3; color: #2b3d2f; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; flex-shrink: 0; }
+    .hist-avatar { width: 30px; height: 30px; border-radius: 50%; background: #B8C7C2; color: #0B3B32; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .8rem; flex-shrink: 0; }
     .hist-date { font-weight: 600; margin-right: .4rem; }
-    .hist-time, .hist-muted { color: #6b7280; font-size: .85rem; }
+    .hist-time, .hist-muted { color: #44564F; font-size: .85rem; }
 
     .hist-empty { text-align: center; padding: 3rem 1.5rem; }
-    .hist-empty-icon { width: 56px; height: 56px; margin: 0 auto 1rem; border-radius: 50%; background: #d1fae5; color: #059669; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+    .hist-empty-icon { width: 56px; height: 56px; margin: 0 auto 1rem; border-radius: 50%; background: #E3F1EC; color: #0B7A66; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
     .hist-empty h2 { margin: 0 0 .35rem; font-size: 1.1rem; font-weight: 700; }
-    .hist-empty p { margin: 0 0 1.1rem; color: #6b7280; font-size: .9rem; }
+    .hist-empty p { margin: 0 0 1.1rem; color: #44564F; font-size: .9rem; }
 
     .hist-pagination { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.1rem; flex-wrap: wrap; }
     .hist-pagination-buttons { display: flex; align-items: center; gap: .6rem; }
-    .hist-page { font-size: .85rem; color: #374151; font-weight: 600; }
+    .hist-page { font-size: .85rem; color: #0B3B32; font-weight: 600; }
 
     @media (max-width: 820px) {
         .hist-filters { grid-template-columns: 1fr 1fr; }
@@ -176,8 +176,8 @@
         /* Tabela vira lista de cartões no celular */
         .hist-table thead { display: none; }
         .hist-table, .hist-table tbody, .hist-table tr, .hist-table td { display: block; width: 100%; }
-        .hist-table tr { padding: .6rem 0; border-bottom: 1px solid #e5e7eb; }
+        .hist-table tr { padding: .6rem 0; border-bottom: 1px solid #DCE3E0; }
         .hist-table td { border: 0; padding: .3rem 1.1rem; }
-        .hist-table td::before { content: attr(data-label); display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #9ca3af; }
+        .hist-table td::before { content: attr(data-label); display: block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #44564F; }
     }
 </style>
