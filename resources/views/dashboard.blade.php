@@ -18,12 +18,12 @@
         <header class="recovery-home-header">
             <div>
                 <span class="recovery-eyebrow">{{ __('Reaproveite perto de você') }}</span>
-                <h1>{{ __('Itens para uma nova história') }}</h1>
+                <h1><span class="recovery-title-intro">{{ __('Itens para uma') }}</span><span class="recovery-title-highlight">{{ __('nova história') }}</span></h1>
                 <p>{{ __('Encontre materiais e objetos que ainda podem ser reutilizados.') }}</p>
             </div>
 
             @auth
-                <button class="recovery-publish-button" type="button" id="open-publish-panel" aria-expanded="false" aria-controls="publish-panel">
+                <button class="recovery-publish-button" type="button" id="open-publish-panel" data-open-publish-panel aria-expanded="false" aria-controls="publish-panel">
                     <span aria-hidden="true">+</span>
                     {{ __('Anunciar material') }}
                 </button>
@@ -233,13 +233,6 @@
                             @endif
                         </a>
 
-                        @if ($post->price_type === 'free')
-                            <span class="recovery-card-offer !text-sm !font-extrabold is-donation">
-                                <span aria-hidden="true">♻</span>
-                                {{ __('Doação') }}
-                            </span>
-                        @endif
-
                         @auth
                             <button
                                 class="recovery-favorite {{ $isSaved ? 'is-saved' : '' }}"
@@ -254,6 +247,12 @@
                     </div>
 
                     <div class="recovery-card-body">
+                        <span class="recovery-card-offer {{ $post->price_type === 'paid' ? 'is-paid' : 'is-donation' }}">
+                            {{ $post->price_type === 'paid' && $post->price !== null
+                                ? 'R$ '.number_format((float) $post->price, 2, ',', '.')
+                                : ($post->price_type === 'paid' ? __('Venda') : __('Doação')) }}
+                        </span>
+
                         <div class="recovery-card-title-row">
                             <h2 class="!text-xl !font-extrabold !text-slate-800">{{ $title }}</h2>
                         </div>
@@ -284,18 +283,6 @@
                             <span aria-hidden="true"></span>
                             {{ __('Status: :status', ['status' => $post->status]) }}
                         </p>
-
-                        <div class="recovery-card-footer">
-                            <span class="recovery-availability !text-sm !font-bold !text-emerald-700">
-                                <span aria-hidden="true"></span>
-                                {{ $jaColetado ? __('Coletado') : __('Disponível') }}
-                            </span>
-                            <span class="recovery-price !text-sm !font-bold !text-emerald-800">
-                                {{ $post->price_type === 'paid' && $post->price !== null
-                                    ? 'R$ '.number_format((float) $post->price, 2, ',', '.')
-                                    : __('Grátis') }}
-                            </span>
-                        </div>
 
                         {{-- Botão Coletar: itens disponíveis de outros usuários --}}
                         @if (auth()->check() && ! $jaColetado && $post->user_id !== auth()->id())
@@ -355,6 +342,7 @@
 
     @push('scripts')
         <script>
+          (function () {
             const publishPanel = document.getElementById('publish-panel');
             const publishButton = document.getElementById('open-publish-panel');
             if (publishPanel && publishButton) {
@@ -464,6 +452,7 @@
                     }
                 });
             });
+          })();
         </script>
     @endpush
 </x-layouts::app>

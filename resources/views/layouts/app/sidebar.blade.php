@@ -3,7 +3,7 @@
     <head>
         @include('partials.head')
     </head>
-    <body class="min-h-screen bg-white dark:bg-zinc-800">
+    <body class="min-h-screen bg-white dark:bg-zinc-800 {{ request()->routeIs('dashboard') ? 'marketplace-layout' : '' }}">
         @auth
         <flux:sidebar sticky collapsible="true" class="trash-sidebar">
             <flux:sidebar.header class="trash-sidebar-header">

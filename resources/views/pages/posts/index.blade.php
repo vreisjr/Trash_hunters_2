@@ -43,9 +43,9 @@
                 <div class="post-header">
 
                     <img
-                        class="{{ auth()->user()->isModerator() ? 'profile-avatar-moderator' : 'profile-avatar-user' }}"
-                        src="{{ auth()->user()->profilePhotoUrl() ?? 'https://ui-avatars.com/api/?name='.urlencode(auth()->user()->name).'&background=A8E6A3&color=2b3d2f' }}"
-                        alt="{{ auth()->user()->name }}"
+                        class="{{ auth()->user()?->isModerator() ? 'profile-avatar-moderator' : 'profile-avatar-user' }}"
+                        src="{{ auth()->user()?->profilePhotoUrl() ?? asset('images/trash-hunters-logo-alpha.png') }}"
+                        alt="{{ auth()->user()?->name ?? __('Visitante') }}"
                     >
 
                     <textarea
@@ -269,8 +269,9 @@
                         {{-- AÇÕES DO POST --}}
 
 @php
-    $isPrivileged = auth()->user()->isModerator();
-    $canManagePost = $isPrivileged || $post->user_id === auth()->id();
+    $currentUser = auth()->user();
+    $isPrivileged = $currentUser?->isModerator() ?? false;
+    $canManagePost = $currentUser !== null && ($isPrivileged || $post->user_id === $currentUser->id);
 @endphp
 
 <div class="post-menu">
@@ -613,7 +614,17 @@
 
     <script>
 
-        document.addEventListener('DOMContentLoaded', function () {
+        (function () {
+
+            // Com wire:navigate o DOMContentLoaded não dispara de novo, então o script
+            // roda direto (ele já está no fim do <body>) e limpa os listeners da visita anterior.
+            window.__feedCleanup?.();
+            const feedAbort = new AbortController();
+            window.__feedCleanup = () => feedAbort.abort();
+            document.addEventListener('livewire:navigating', () => feedAbort.abort(), { once: true });
+            const onDocument = (type, handler) =>
+                document.addEventListener(type, handler, { signal: feedAbort.signal });
+
 
             const btnAbrirCompositor = document.getElementById('btn-abrir-compositor');
             const composerContent = document.getElementById('composer-content');
@@ -821,7 +832,7 @@
                     closeLightbox();
                 }
             });
-            document.addEventListener('keydown', (event) => {
+            onDocument('keydown', (event) => {
                 if (event.key === 'Escape' && !lightbox.classList.contains('hidden')) {
                     closeLightbox();
                 }
@@ -1141,7 +1152,7 @@
 
                 });
 
-            document.addEventListener('click', () => {
+            onDocument('click', () => {
 
                 dropdownCategoria.style.display = 'none';
 
@@ -1436,7 +1447,7 @@
                 });
             });
 
-            document.addEventListener('click', () => {
+            onDocument('click', () => {
 
                 document.querySelectorAll('.menu-compartilhar-post').forEach(menu => {
                     menu.style.display = 'none';
@@ -1974,7 +1985,7 @@
 
             });
 
-        });
+        })();
 
     </script>
 

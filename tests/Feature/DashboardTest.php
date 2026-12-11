@@ -21,6 +21,9 @@ test('guests can browse marketplace listings but must log in to collect items', 
         ->assertSee('Entrar para coletar')
         ->assertDontSee('data-save-url=')
         ->assertDontSee('action="'.route('posts.store').'"', false);
+
+    $this->post(route('posts.coletar', $post))
+        ->assertRedirect(route('login'));
 });
 
 test('authenticated users can visit the dashboard with posts linked to their authors', function () {
@@ -48,6 +51,38 @@ test('authenticated users can visit the dashboard with posts linked to their aut
         ->assertSee('Imagem do item')
         ->assertSee('Como será disponibilizado?')
         ->assertSee('Valor em reais');
+});
+
+test('marketplace uses the application sidebar and keeps the announcement action', function () {
+    $user = User::factory()->create();
+    Post::factory()->for($user)->marketplace()->paid()->create([
+        'content' => 'Anúncio exibido no novo cartão compacto.',
+        'price' => 100,
+    ]);
+
+    $this->actingAs($user)
+        ->get(route('dashboard'))
+        ->assertOk()
+        ->assertSee('marketplace-layout', false)
+        ->assertSee('trash-sidebar', false)
+        ->assertDontSee('marketplace-header-nav', false)
+        ->assertSeeInOrder([
+            'class="recovery-home-header"',
+            'id="open-publish-panel"',
+            'class="recovery-publish-panel"',
+        ], false)
+        ->assertSee('recovery-grid', false)
+        ->assertSeeInOrder([
+            'class="recovery-card-offer is-paid"',
+            'R$ 100,00',
+            'Anúncio exibido no novo cartão compacto.',
+        ], false)
+        ->assertSee('Status:', false)
+        ->assertDontSee('recovery-availability', false)
+        ->assertSee('Anúncio exibido no novo cartão compacto.')
+        ->assertSee('R$ 100,00')
+        ->assertDontSee('recovery-promo-banner', false)
+        ->assertSee('data-open-publish-panel', false);
 });
 
 test('empty marketplace does not show a second announcement button', function () {
@@ -128,6 +163,26 @@ test('sidebar groups navigation into sections and removes the create-post shortc
         ->assertDontSee(route('posts.index').'#criar-post', false);
 });
 
+test('guests can browse the public discovery areas without logging in', function () {
+    $user = User::factory()->create();
+    $feedPost = Post::factory()->for($user)->create([
+        'content' => 'Publicação visível para visitantes.',
+        'post_type' => 'feed',
+    ]);
+
+    $this->get(route('posts.index'))
+        ->assertOk()
+        ->assertSee($feedPost->content);
+
+    $this->get(route('collection-points.index'))
+        ->assertOk()
+        ->assertSee('Pontos de coleta perto de você');
+
+    $this->get(route('jogo'))
+        ->assertOk()
+        ->assertSee('Trashinho tá com fome');
+});
+
 test('feed and marketplace posts stay in their own areas', function () {
     $user = User::factory()->create();
     $feedPost = Post::factory()->for($user)->create([
@@ -206,9 +261,7 @@ test('users can collect a free item from the dashboard and see it in their histo
         ->and(substr_count($secondUserDashboard->getContent(), 'posts/'.$secondPost->id.'/coletar'))->toBe(0);
 });
 
-test('authenticated users can visit the collection points page', function () {
-    $this->actingAs(User::factory()->create());
-
+test('guests can visit the collection points page', function () {
     $this->get(route('collection-points.index'))
         ->assertOk()
         ->assertSee('Pontos de coleta perto de você')
@@ -239,6 +292,11 @@ test('users can save posts and view their saved post history', function () {
         ->assertOk()
         ->assertSee('recovery-favorite is-saved')
         ->assertSee('fa-solid fa-bookmark', false)
+        ->assertSeeInOrder([
+            'class="recovery-card-media"',
+            'class="recovery-favorite is-saved"',
+            'class="recovery-card-body"',
+        ], false)
         ->assertSee(route('posts.salvar', $post), false);
 
     $this->actingAs($user)
