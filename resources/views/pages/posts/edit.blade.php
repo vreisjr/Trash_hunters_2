@@ -36,7 +36,7 @@
             @if ($post->media_path)
                 <div style="margin:10px 0;">
 
-                    <p style="font-size:13px; color:#44564F; margin-bottom:8px;">
+                    <p style="font-size:13px; color:#35443F; margin-bottom:8px;">
                         {{ __('Foto/Vídeo da publicação') }}
                     </p>
 
@@ -58,7 +58,7 @@
 
                     @endif
 
-                    <p style="font-size:12px; color:#44564F; margin-top:6px;">
+                    <p style="font-size:12px; color:#35443F; margin-top:6px;">
                         {{ __('A foto ou vídeo não pode ser alterado.') }}
                     </p>
 
@@ -146,7 +146,7 @@
 
                     <a
                         href="{{ route($post->post_type === 'marketplace' ? 'dashboard' : 'posts.index') }}"
-                        style="display:inline-block; padding:10px 18px; border:1px solid #DCE3E0; border-radius:8px; text-decoration:none; color:#44564F; background:#fff;"
+                        style="display:inline-block; padding:10px 18px; border:1px solid #DCE3E0; border-radius:8px; text-decoration:none; color:#35443F; background:#fff;"
                     >
                         {{ __('Cancelar') }}
                     </a>

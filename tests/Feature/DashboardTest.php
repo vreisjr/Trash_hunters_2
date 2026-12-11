@@ -172,6 +172,13 @@ test('guests can browse the public discovery areas without logging in', function
 
     $this->get(route('posts.index'))
         ->assertOk()
+        ->assertSeeInOrder([
+            'class="posts-explore-hero"',
+            'Fique por dentro do',
+            'mundo sustentável',
+            'Eventos, notícias e ações de reciclagem da comunidade.',
+            'class="new-post"',
+        ], false)
         ->assertSee($feedPost->content);
 
     $this->get(route('collection-points.index'))

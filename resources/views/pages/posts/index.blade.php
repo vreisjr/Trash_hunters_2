@@ -20,6 +20,16 @@
             </div>
         @endif
 
+        <section class="posts-explore-hero" aria-labelledby="posts-explore-title">
+            <h1 class="posts-explore-hero-title" id="posts-explore-title">
+                <span class="recovery-title-intro">{{ __('Fique por dentro do') }}</span>
+                <span class="recovery-title-highlight">{{ __('mundo sustentável') }}</span>
+            </h1>
+            <p class="posts-explore-hero-subtitle">
+                {{ __('Eventos, notícias e ações de reciclagem da comunidade.') }}
+            </p>
+        </section>
+
         {{-- NOVA POSTAGEM --}}
 
         <section class="new-post" id="criar-post">
@@ -400,7 +410,7 @@
                                 type="button"
                                 class="post-action-button btn-curtir-post"
                                 data-id="{{ $post->id }}"
-                                style="color:{{ $post->curtidoPor(auth()->id()) ? '#e0245e' : '#44564F' }};"
+                                style="color:{{ $post->curtidoPor(auth()->id()) ? '#e0245e' : '#35443F' }};"
                                 aria-label="Curtir publicação"
                                 title="Curtir"
                             >
@@ -1180,7 +1190,7 @@
                     icon.classList.remove('fa-solid');
                     icon.classList.add('fa-regular');
 
-                    btn.style.color = '#44564F';
+                    btn.style.color = '#35443F';
 
                 }
 
@@ -1487,7 +1497,7 @@
                         icon.classList.remove('fa-solid');
                         icon.classList.add('fa-regular');
 
-                        btn.style.color = '#44564F';
+                        btn.style.color = '#35443F';
 
                     } else {
 
@@ -1773,7 +1783,7 @@
                                 icon.classList.remove('fa-solid');
                                 icon.classList.add('fa-regular');
 
-                                btnCurtir.style.color = '#44564F';
+                                btnCurtir.style.color = '#35443F';
 
                             }
 

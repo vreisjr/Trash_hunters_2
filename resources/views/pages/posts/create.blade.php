@@ -5,7 +5,7 @@
         <div>
             <h1 class="text-2xl font-semibold">{{ __('Editar post') }}</h1>
 
-            <p class="text-sm text-[#44564F] dark:text-[#44564F]">
+            <p class="text-sm text-[#35443F] dark:text-zinc-300">
                 {{ __('Corrija o conteúdo da sua publicação. A publicação só pode ser editada uma vez.') }}
             </p>
         </div>

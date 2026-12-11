@@ -16,9 +16,15 @@
     --color-zinc-100: #F7F8F7;
     --color-zinc-200: #DCE3E0;
     --color-zinc-300: #B8C7C2;
-    --color-zinc-400: #44564F;
-    --color-zinc-500: #44564F;
-    --color-zinc-600: #44564F;
+    --color-zinc-400: #35443F;
+    --color-zinc-500: #35443F;
+    --color-zinc-600: #35443F;
+    --color-gray-400: #35443F;
+    --color-gray-500: #35443F;
+    --color-gray-600: #35443F;
+    --color-slate-400: #35443F;
+    --color-slate-500: #35443F;
+    --color-slate-600: #35443F;
     --color-zinc-700: #0B3B32;
     --color-zinc-800: #0B3B32;
     --color-zinc-900: #0B3B32;
@@ -31,6 +37,15 @@
 
 @layer theme {
     .dark {
+        --color-zinc-400: #44564F;
+        --color-zinc-500: #44564F;
+        --color-zinc-600: #44564F;
+        --color-gray-400: #9ca3af;
+        --color-gray-500: #6b7280;
+        --color-gray-600: #4b5563;
+        --color-slate-400: #94a3b8;
+        --color-slate-500: #64748b;
+        --color-slate-600: #475569;
         --color-accent: var(--color-white);
         --color-accent-content: var(--color-white);
         --color-accent-foreground: var(--color-neutral-800);
@@ -84,7 +99,7 @@ select:focus[data-flux-control] {
         --white: #ffffff;
         --gray: #EDF1EF;
         --gray2: #DCE3E0;
-        --gray3: #44564F;
+        --gray3: #35443F;
         --shadow: 0 8px 30px rgba(0, 0, 0, .08);
         --radius: 18px;
         --transition: .35s;
@@ -125,7 +140,7 @@ select:focus[data-flux-control] {
 
     .recovery-home-header p {
         margin: 0;
-        color: #44564F;
+        color: #35443F;
         font-size: .92rem;
     }
 
@@ -206,14 +221,14 @@ select:focus[data-flux-control] {
 
     .recovery-publish-panel-heading p {
         margin: 0;
-        color: #44564F;
+        color: #35443F;
         font-size: .78rem;
     }
 
     .recovery-panel-close {
         border: 0;
         background: transparent;
-        color: #44564F;
+        color: #35443F;
         cursor: pointer;
         font-size: 1.6rem;
         line-height: 1;
@@ -227,7 +242,7 @@ select:focus[data-flux-control] {
     .recovery-publish-form label {
         display: grid;
         gap: .4rem;
-        color: #44564F;
+        color: #35443F;
         font-size: .75rem;
         font-weight: 700;
         @apply dark:text-zinc-300;
@@ -244,7 +259,7 @@ select:focus[data-flux-control] {
     }
 
     .recovery-publish-form small {
-        color: #44564F;
+        color: #35443F;
         font-size: .68rem;
         font-weight: 500;
     }
@@ -298,7 +313,7 @@ select:focus[data-flux-control] {
         border: 1px solid #E3F1EC;
         border-radius: 999px;
         background: #fff;
-        color: #44564F;
+        color: #35443F;
         cursor: pointer;
         padding: .72rem 1.15rem;
         font-size: .78rem;
@@ -340,7 +355,7 @@ select:focus[data-flux-control] {
         align-items: center;
         gap: .65rem;
         min-width: 0;
-        color: #44564F;
+        color: #35443F;
     }
 
     .recovery-search-field {
@@ -371,7 +386,7 @@ select:focus[data-flux-control] {
     }
 
     .recovery-search-field input::placeholder {
-        color: #44564F;
+        color: #35443F;
     }
 
     .recovery-location-field {
@@ -398,7 +413,7 @@ select:focus[data-flux-control] {
         border: 0;
         border-radius: 999px;
         background: transparent;
-        color: #44564F;
+        color: #35443F;
         cursor: pointer;
         padding: .62rem .95rem;
         font-size: .8rem;
@@ -429,7 +444,7 @@ select:focus[data-flux-control] {
         border: 1px solid #E3F1EC;
         border-radius: 999px;
         background: linear-gradient(180deg, #fff, #F7F8F7);
-        color: #44564F;
+        color: #35443F;
         cursor: pointer;
         padding: 0 .5rem;
         font-size: .75rem;
@@ -591,7 +606,7 @@ select:focus[data-flux-control] {
     .recovery-card-location {
         overflow: hidden;
         margin: .42rem 0 0;
-        color: #44564F;
+        color: #35443F;
         font-size: .68rem;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -601,7 +616,7 @@ select:focus[data-flux-control] {
         display: flex;
         align-items: center;
         gap: .4rem;
-        color: #44564F;
+        color: #35443F;
         font-weight: 600;
     }
 
@@ -613,7 +628,7 @@ select:focus[data-flux-control] {
         flex-shrink: 0;
         border-radius: 50%;
         background: #DCE3E0;
-        color: #44564F;
+        color: #35443F;
         font-size: .55rem;
     }
 
@@ -692,7 +707,7 @@ select:focus[data-flux-control] {
 
     .recovery-empty p {
         margin-bottom: 1.25rem;
-        color: #44564F;
+        color: #35443F;
     }
 
     .collection-points-page {
@@ -788,7 +803,7 @@ select:focus[data-flux-control] {
         border: 1px solid #E3F1EC;
         border-radius: 999px;
         background: rgba(255, 255, 255, .75);
-        color: #44564F;
+        color: #35443F;
         cursor: pointer;
         padding: .55rem .9rem;
         font-size: .72rem;
@@ -824,14 +839,14 @@ select:focus[data-flux-control] {
         display: flex;
         align-items: center;
         gap: .45rem;
-        color: #44564F;
+        color: #35443F;
         font-size: .67rem;
         font-weight: 700;
     }
 
     .collection-point-number {
         margin-right: .15rem;
-        color: #44564F;
+        color: #35443F;
     }
 
     .collection-point-city {
@@ -846,7 +861,7 @@ select:focus[data-flux-control] {
         align-items: center;
         gap: .35rem;
         margin-left: auto;
-        color: #44564F;
+        color: #35443F;
         font-size: .65rem;
     }
 
@@ -879,28 +894,28 @@ select:focus[data-flux-control] {
 
     .collection-point-title h2 {
         margin: 0;
-        color: #44564F;
+        color: #35443F;
         font-size: 1rem;
         font-weight: 500;
     }
 
     .collection-point-title p {
         margin: .2rem 0 0;
-        color: #44564F;
+        color: #35443F;
         font-size: .68rem;
     }
 
     .collection-point-description {
         min-height: 2.5rem;
         margin: 1rem 0 1.1rem;
-        color: #44564F;
+        color: #35443F;
         font-size: .75rem;
         line-height: 1.5;
     }
 
     .collection-point-materials h3 {
         margin: 0 0 .45rem;
-        color: #44564F;
+        color: #35443F;
         font-size: .67rem;
         letter-spacing: .04em;
         text-transform: uppercase;
@@ -985,7 +1000,7 @@ select:focus[data-flux-control] {
     }
 
     .collection-point-directions-button {
-        color: #44564F;
+        color: #35443F;
     }
 
     .collection-point-directions-button:hover {
@@ -1280,7 +1295,7 @@ select:focus[data-flux-control] {
         letter-spacing: -0.05em;
     }
     .auth-split-auth-header [data-flux-subheading] {
-        color: #44564F !important;
+        color: #35443F !important;
         font-size: 0.95rem;
     }
     .auth-split-logo-mobile {
@@ -1553,6 +1568,19 @@ select:focus[data-flux-control] {
         color: #0B3B32;
     }
 
+    .posts-explore-hero {
+        margin: 2rem auto 0;
+        text-align: center;
+    }
+
+    .posts-explore-hero-subtitle {
+        margin: .75rem 0 0;
+        color: #35443F;
+        font-size: .85rem;
+        line-height: 1.5;
+        @apply dark:text-zinc-300;
+    }
+
     .new-post {
         background: var(--white);
         border-radius: var(--radius);
@@ -1578,8 +1606,8 @@ select:focus[data-flux-control] {
     .new-post-trigger-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #E3F1EC; color: #0B3B32; }
     .new-post-trigger strong, .new-post-trigger small { display: block; }
     .new-post-trigger strong { font-size: 15px; color: #0B3B32; }
-    .new-post-trigger small { margin-top: 3px; color: #44564F; font-size: 12px; }
-    .new-post-trigger-arrow { margin-left: auto; color: #44564F; transition: transform .2s ease; }
+    .new-post-trigger small { margin-top: 3px; color: #35443F; font-size: 12px; }
+    .new-post-trigger-arrow { margin-left: auto; color: #35443F; transition: transform .2s ease; }
     .new-post.is-open .new-post-trigger-arrow { transform: rotate(180deg); }
     .new-post-trigger strong { @apply dark:text-zinc-100; }
     .new-post-trigger small { @apply dark:text-zinc-400; }
@@ -1785,7 +1813,7 @@ select:focus[data-flux-control] {
         border: 1px solid #DCE3E0;
         border-radius: 999px;
         background: transparent;
-        color: #44564F;
+        color: #35443F;
         cursor: pointer;
         line-height: 1;
         font-size: 18px;
@@ -1879,7 +1907,7 @@ select:focus[data-flux-control] {
         border-radius: 999px;
         font-size: 22px;
         cursor: pointer;
-        color: #44564F;
+        color: #35443F;
         @apply dark:text-zinc-300;
     }
 
@@ -2151,7 +2179,7 @@ select:focus[data-flux-control] {
         align-items: center;
         gap: 0.75rem;
         margin-top: 0.45rem;
-        color: #44564F;
+        color: #35443F;
         font-size: 0.75rem;
         font-weight: 600;
         @apply dark:text-zinc-400;
@@ -2165,7 +2193,7 @@ select:focus[data-flux-control] {
         padding: 0;
         border: 0;
         background: transparent;
-        color: #44564F;
+        color: #35443F;
         cursor: pointer;
         font-size: 0.8rem;
         @apply dark:text-zinc-300;
@@ -2496,7 +2524,7 @@ select:focus[data-flux-control] {
 
 .auth-login-heading > p:last-child {
     margin: 0;
-    color: #44564F;
+    color: #35443F;
     font-size: 1.05rem;
 }
 
@@ -2539,7 +2567,7 @@ select:focus[data-flux-control] {
 }
 
 .auth-passkey .relative.my-6 > .relative {
-    color: #44564F;
+    color: #35443F;
     font-size: .78rem;
     letter-spacing: .08em;
 }
@@ -2625,7 +2653,7 @@ select:focus[data-flux-control] {
 
 .auth-register-link {
     margin-top: 1.5rem;
-    color: #44564F;
+    color: #35443F;
     font-size: 1rem;
     text-align: center;
 }
@@ -2641,7 +2669,7 @@ select:focus[data-flux-control] {
     bottom: 2rem;
     left: 0;
     margin: 0;
-    color: #44564F;
+    color: #35443F;
     font-size: .85rem;
     text-align: center;
 }
@@ -2757,7 +2785,7 @@ html.trash-hunters-welcome {
   --paper: #E3F1EC;
   --white: #ffffff;
   --line: #E3F1EC;
-  --muted: #44564F;
+  --muted: #35443F;
   --yellow: #f5da62;
   --blue: #a9d9ef;
   --orange: #f3b37b;
@@ -3747,16 +3775,19 @@ h1, h2, h3 { letter-spacing: -.02em; }
     display: none;
 }
 
-.recovery-home-header h1 {
+.recovery-home-header h1,
+.posts-explore-hero-title {
     margin: 0 0 .45rem;
     color: #0b3b32;
     font-size: clamp(1.95rem, 4.4vw, 2.3rem);
     font-weight: 600;
     letter-spacing: -.045em;
     line-height: 1.05;
+    @apply dark:text-zinc-100;
 }
 
-.recovery-home-header h1 .recovery-title-intro {
+.recovery-home-header h1 .recovery-title-intro,
+.posts-explore-hero-title .recovery-title-intro {
     display: block;
     font-family: 'Instrument Sans', sans-serif;
     font-size: .9em;
@@ -3765,7 +3796,8 @@ h1, h2, h3 { letter-spacing: -.02em; }
     transform: translateX(.12em);
 }
 
-.recovery-home-header h1 .recovery-title-highlight {
+.recovery-home-header h1 .recovery-title-highlight,
+.posts-explore-hero-title .recovery-title-highlight {
     display: inline-block;
     padding: 0 .14em .04em;
     background: #bfdbfe;
@@ -3779,8 +3811,9 @@ h1, h2, h3 { letter-spacing: -.02em; }
     transform: translateX(-.16em) rotate(-1deg);
 }
 
-.recovery-home-header p {
-    color: #44564f;
+.recovery-home-header p,
+.posts-explore-hero-subtitle {
+    color: #35443F;
     font-size: .85rem;
 }
 
@@ -3916,7 +3949,7 @@ h1, h2, h3 { letter-spacing: -.02em; }
 
 .recovery-card-placeholder {
     background: #edf1ef;
-    color: #44564f;
+    color: #35443F;
     font-size: .62rem;
     font-weight: 500;
 }
@@ -3975,7 +4008,7 @@ h1, h2, h3 { letter-spacing: -.02em; }
     border: 0;
     background: transparent;
     padding: 0;
-    color: #44564f;
+    color: #35443F;
     font-size: .58rem;
     font-weight: 500;
 }
